@@ -4,20 +4,20 @@ const LETTER_PATHS = [
   {
     id: 'T',
     d: 'M 374 85 H 442 V 100 H 416 V 175 H 400 V 100 H 374 Z',
-    start: 0.22,
-    end: 0.54,
+    start: 0.16,
+    end: 0.48,
   },
   {
     id: 'W',
     d: 'M 456 85 H 472 L 489 152 L 506 85 H 519 L 536 152 L 553 85 H 568 L 544 175 H 529 L 512 112 L 495 175 H 480 Z',
-    start: 0.36,
-    end: 0.68,
+    start: 0.3,
+    end: 0.64,
   },
   {
     id: 'V',
     d: 'M 580 85 H 597 L 618 154 L 639 85 H 656 L 626 175 H 610 Z',
-    start: 0.5,
-    end: 0.8,
+    start: 0.44,
+    end: 0.78,
   },
 ];
 
@@ -44,7 +44,7 @@ export default function BrandScrollShowcase() {
       const el = containerRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const leadIn = window.innerHeight * 0.12;
+      const leadIn = window.innerHeight * 0.45;
       const totalTravel = Math.max(1, el.offsetHeight - window.innerHeight + leadIn);
       targetProgress = clamp01((leadIn - rect.top) / totalTravel);
     };
@@ -52,7 +52,7 @@ export default function BrandScrollShowcase() {
     const tick = () => {
       const diff = targetProgress - currentProgress;
       if (Math.abs(diff) > 0.0005) {
-        currentProgress += diff * 0.055;
+        currentProgress += diff * 0.065;
         setProgress(currentProgress);
         rafId = requestAnimationFrame(tick);
       } else {
@@ -82,15 +82,15 @@ export default function BrandScrollShowcase() {
     };
   }, []);
 
-  const gridOpacity = rangeProgress(progress, 0.0, 0.24);
-  const logoDraw = rangeProgress(progress, 0.08, 0.48);
-  const wordFill = rangeProgress(progress, 0.76, 0.96);
+  const gridOpacity = rangeProgress(progress, 0.0, 0.25);
+  const logoDraw = rangeProgress(progress, 0.04, 0.42);
+  const wordFill = rangeProgress(progress, 0.72, 0.94);
 
   return (
     <section
       ref={containerRef}
       aria-label="TWV TradeWave Brand Scroll Reveal"
-      className="relative h-[320vh] bg-[#020306]"
+      className="relative h-[280vh] bg-[#020306]"
     >
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-3 sm:px-4">
         {/* Smooth radial glow without heavy CSS blur filter */}
@@ -167,14 +167,17 @@ export default function BrandScrollShowcase() {
             </g>
 
             {/* 3 Simple Slanted Lines Emblem centered to the left of TWV */}
-            <g transform="translate(230, 68) scale(3.45)">
+            <g
+              transform="translate(230, 68) scale(3.45)"
+              style={{ opacity: logoDraw > 0.005 ? 1 : 0 }}
+            >
               <path
                 d="M6 25L15 9"
                 pathLength="1"
                 stroke={`rgba(255,255,255,${0.25 + logoDraw * 0.75})`}
                 strokeWidth="4.2"
                 strokeLinecap="round"
-                strokeDasharray="1"
+                strokeDasharray="1 2"
                 strokeDashoffset={1 - logoDraw}
               />
               <path
@@ -183,7 +186,7 @@ export default function BrandScrollShowcase() {
                 stroke={`rgba(255,255,255,${0.25 + logoDraw * 0.75})`}
                 strokeWidth="4.2"
                 strokeLinecap="round"
-                strokeDasharray="1"
+                strokeDasharray="1 2"
                 strokeDashoffset={1 - logoDraw}
               />
               <path
@@ -192,7 +195,7 @@ export default function BrandScrollShowcase() {
                 stroke={`rgba(255,255,255,${0.25 + logoDraw * 0.75})`}
                 strokeWidth="4.2"
                 strokeLinecap="round"
-                strokeDasharray="1"
+                strokeDasharray="1 2"
                 strokeDashoffset={1 - logoDraw}
               />
             </g>
@@ -207,9 +210,10 @@ export default function BrandScrollShowcase() {
                   fillRule="evenodd"
                   pathLength="1"
                   stroke="rgba(255, 255, 255, 0.92)"
+                  strokeOpacity={draw > 0.005 ? 1 : 0}
                   strokeWidth="1.4"
                   strokeLinejoin="round"
-                  strokeDasharray="1"
+                  strokeDasharray="1 2"
                   strokeDashoffset={1 - draw}
                   fill={`rgba(255, 255, 255, ${wordFill})`}
                 />
