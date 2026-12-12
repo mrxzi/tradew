@@ -17,24 +17,6 @@ function formatRoi(entry, current) {
 
 export default function HeroSection({ onOpenAuth }) {
   const [btcPrice, setBtcPrice] = useState(FALLBACK_BTC_USD);
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    let rafId = null;
-    const onScroll = () => {
-      if (rafId === null) {
-        rafId = requestAnimationFrame(() => {
-          setScrollY(Math.min(window.scrollY, 500));
-          rafId = null;
-        });
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -164,13 +146,13 @@ export default function HeroSection({ onOpenAuth }) {
               >
                 <div
                   style={{
-                    transform: `translate3d(0, ${-scrollY * (0.04 + idx * 0.025)}px, 0) rotateY(7deg) rotateZ(1.4deg)`,
+                    transform: 'rotateY(7deg) rotateZ(1.4deg)',
                     WebkitMaskImage:
                       'linear-gradient(to right, black 0%, black 74%, transparent 100%)',
                     maskImage:
                       'linear-gradient(to right, black 0%, black 74%, transparent 100%)',
                   }}
-                  className={`relative flex w-full items-center overflow-hidden rounded-xl border bg-gradient-to-r px-3 py-2.5 shadow-[0_14px_35px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:scale-[1.02] sm:px-3.5 ${card.gradientClass}`}
+                  className={`relative flex w-full items-center overflow-hidden rounded-xl border bg-gradient-to-r px-3 py-2.5 shadow-[0_14px_35px_rgba(0,0,0,0.55)] transition-transform duration-300 lg:hover:scale-[1.02] sm:px-3.5 ${card.gradientClass}`}
                 >
                   {card.icon}
 
@@ -197,13 +179,7 @@ export default function HeroSection({ onOpenAuth }) {
           </div>
 
           {/* Right Column: Headline, Subheadline & CTAs */}
-          <div
-            className="order-1 text-center transition-opacity duration-200 lg:order-2 lg:col-span-7 lg:text-left"
-            style={{
-              transform: `translate3d(0, ${-scrollY * 0.05}px, 0)`,
-              opacity: Math.max(0.25, 1 - scrollY / 620),
-            }}
-          >
+          <div className="order-1 text-center lg:order-2 lg:col-span-7 lg:text-left">
             <h1 className="text-[1.7rem] font-bold leading-[1.3] tracking-[-0.02em] text-white sm:text-5xl sm:leading-[1.25] lg:text-[3.25rem]">
               <span
                 className="animate-hero-enter inline-block"
