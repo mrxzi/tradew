@@ -21,8 +21,8 @@ export default function Reveal({
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -48px 0px',
+        threshold: 0.05,
+        rootMargin: '0px',
       }
     );
 
@@ -31,10 +31,10 @@ export default function Reveal({
   }, []);
 
   const hiddenTransform = {
-    up: 'translate-y-7 scale-[0.985]',
-    left: '-translate-x-7 scale-[0.985]',
-    right: 'translate-x-7 scale-[0.985]',
-    scale: 'translate-y-4 scale-[0.95]',
+    up: 'translate-y-5',
+    left: '-translate-x-5',
+    right: 'translate-x-5',
+    scale: 'translate-y-3 scale-[0.97]',
   }[variant];
 
   return (
@@ -44,10 +44,10 @@ export default function Reveal({
         transitionDelay: `${delay}ms`,
         transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
       }}
-      className={`transition-[opacity,transform,filter] duration-[850ms] will-change-[opacity,transform] ${
+      className={`transition-[opacity,transform] duration-[600ms] ${
         visible
-          ? 'translate-x-0 translate-y-0 scale-100 opacity-100 blur-0'
-          : `opacity-0 blur-[4px] ${hiddenTransform}`
+          ? 'translate-x-0 translate-y-0 scale-100 opacity-100'
+          : `opacity-0 ${hiddenTransform}`
       } ${className}`}
     >
       {children}

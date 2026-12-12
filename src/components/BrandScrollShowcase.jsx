@@ -92,17 +92,17 @@ export default function BrandScrollShowcase() {
     <section
       ref={containerRef}
       aria-label="TRADEW Brand Scroll Reveal"
-      className="relative h-[120vh] bg-[#020306] sm:h-[165vh]"
+      className="relative h-[85vh] bg-[#020306] sm:h-[150vh]"
     >
-      <div className="sticky top-0 flex h-[76vh] w-full items-center justify-center overflow-hidden px-3 sm:h-screen sm:px-4">
-        {/* Subtle ambient radial royal-blue glow behind completed brand */}
+      <div className="sticky top-0 flex h-[55vh] w-full items-center justify-center overflow-hidden px-3 sm:h-screen sm:px-4">
+        {/* Smooth radial glow without heavy CSS blur filter */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[220px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px] transition-opacity duration-300 sm:h-[320px] sm:w-[680px] sm:blur-[120px]"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[620px] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
           style={{
-            opacity: 0.15 + wordFill * 0.4,
+            opacity: 0.2 + wordFill * 0.45,
             background:
-              'radial-gradient(circle, rgba(37, 99, 235, 0.35) 0%, rgba(2, 3, 6, 0) 72%)',
+              'radial-gradient(ellipse 55% 50% at 50% 50%, rgba(37, 99, 235, 0.28) 0%, rgba(29, 78, 216, 0.08) 45%, rgba(2, 3, 6, 0) 75%)',
           }}
         />
 

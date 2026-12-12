@@ -6,32 +6,32 @@ export default function AmbientBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#020306]"
     >
-      {/* Volumetric diagonal royal-blue light beams with slow ambient Web3 drift */}
+      {/* Pure multi-stop radial gradients (zero GPU filter:blur overhead on mobile) */}
       <div
-        className="animate-aurora-drift absolute -left-[12%] -top-[18%] h-[90%] w-[85%] opacity-85 blur-[95px]"
+        className="animate-aurora-drift absolute -left-[18%] -top-[22%] h-[95%] w-[95%] opacity-90"
         style={{
           background:
-            'radial-gradient(ellipse 60% 48% at 44% 36%, rgba(37, 99, 235, 0.42) 0%, rgba(29, 78, 216, 0.18) 46%, rgba(2, 3, 6, 0) 78%)',
+            'radial-gradient(ellipse 55% 48% at 45% 38%, rgba(37, 99, 235, 0.34) 0%, rgba(29, 78, 216, 0.14) 38%, rgba(15, 35, 95, 0.04) 62%, rgba(2, 3, 6, 0) 80%)',
         }}
       />
       <div
-        className="animate-float-slow-delay absolute left-[18%] -top-[8%] h-[80%] w-[62%] -rotate-[20deg] opacity-70 blur-[115px]"
+        className="absolute left-[10%] -top-[12%] h-[85%] w-[75%] opacity-75"
         style={{
           background:
-            'radial-gradient(ellipse 50% 55% at 50% 32%, rgba(59, 130, 246, 0.25) 0%, rgba(30, 64, 175, 0.1) 52%, rgba(2, 3, 6, 0) 80%)',
+            'radial-gradient(ellipse 48% 52% at 52% 32%, rgba(59, 130, 246, 0.18) 0%, rgba(30, 64, 175, 0.07) 48%, rgba(2, 3, 6, 0) 78%)',
         }}
       />
       <div
-        className="absolute bottom-[5%] -right-[8%] h-[55%] w-[60%] opacity-45 blur-[130px]"
+        className="absolute bottom-0 right-0 h-[65%] w-[70%] opacity-60"
         style={{
           background:
-            'radial-gradient(circle at 60% 50%, rgba(29, 78, 216, 0.22) 0%, rgba(2, 3, 6, 0) 70%)',
+            'radial-gradient(circle at 70% 55%, rgba(29, 78, 216, 0.16) 0%, rgba(2, 3, 6, 0) 70%)',
         }}
       />
 
       {/* Subtle architectural chart grid fading cleanly before section edges */}
       <div
-        className="absolute inset-0 opacity-35"
+        className="absolute inset-0 opacity-30"
         style={{
           backgroundImage:
             'linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px)',

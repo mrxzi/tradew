@@ -154,7 +154,7 @@ export default function HeroSection({ onOpenAuth }) {
                     maskImage:
                       'linear-gradient(to right, black 0%, black 74%, transparent 100%)',
                   }}
-                  className={`relative flex w-full items-center overflow-hidden rounded-xl border bg-gradient-to-r px-3 py-2.5 shadow-[0_14px_35px_rgba(0,0,0,0.55)] backdrop-blur-md transition-transform duration-300 hover:scale-[1.02] sm:px-3.5 ${card.gradientClass}`}
+                  className={`relative flex w-full items-center overflow-hidden rounded-xl border bg-gradient-to-r px-3 py-2.5 shadow-[0_14px_35px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:scale-[1.02] sm:px-3.5 ${card.gradientClass}`}
                 >
                   {card.icon}
 

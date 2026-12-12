@@ -75,8 +75,8 @@
       rgba(10, 14, 24, 0.5) 0%,
       rgba(5, 8, 16, 0.62) 50%,
       rgba(2, 4, 9, 0.74) 100%);
-  backdrop-filter: blur(28px) saturate(185%) brightness(0.88);
-  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(0.88);
+  backdrop-filter: blur(14px) saturate(160%) brightness(0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(160%) brightness(0.88);
   border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
     0 14px 44px rgba(0, 0, 0, 0.58),
@@ -104,8 +104,8 @@
       rgba(10, 14, 24, 0.5) 0%,
       rgba(5, 8, 16, 0.62) 50%,
       rgba(2, 4, 9, 0.74) 100%);
-  backdrop-filter: blur(28px) saturate(185%) brightness(0.88);
-  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(0.88);
+  backdrop-filter: blur(14px) saturate(160%) brightness(0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(160%) brightness(0.88);
   border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
     0 14px 44px rgba(0, 0, 0, 0.58),
@@ -173,20 +173,17 @@
 @keyframes hero-enter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.98);
-    filter: blur(6px);
+    transform: translate3d(0, 14px, 0);
   }
 
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-hero-enter {
-  opacity: 0;
-  animation: hero-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: hero-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes aurora-drift {
