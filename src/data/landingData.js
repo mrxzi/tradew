@@ -1,4 +1,5 @@
-export const BRAND_NAME = 'TRADEW';
+export const BRAND_NAME = 'TWV';
+export const BRAND_FULL_NAME = 'TradeWave';
 
 export const TICKER_CASES = [
   {
@@ -449,11 +450,11 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Apakah bisa trading kalau saya sibuk?',
-    a: 'Bisa. Seluruh riset, ringkasan market harian, dan panduan setup di TRADEW disusun ringkas dan terstruktur agar tetap bisa diikuti meski kamu sibuk bekerja atau kuliah.',
+    a: 'Bisa. Seluruh riset, ringkasan market harian, dan panduan setup di TradeWave (TWV) disusun ringkas dan terstruktur agar tetap bisa diikuti meski kamu sibuk bekerja atau kuliah.',
   },
   {
     q: 'Saya tidak punya pengetahuan tentang saham, crypto, dan investasi, apakah itu masalah?',
-    a: 'Tidak masalah sama sekali. Kamu akan belajar bertahap dari dasar manajemen risiko, cara membaca struktur harga, hingga menyusun rencana transaksi sendiri tanpa harus punya latar belakang finansial.',
+    a: 'Tidak masalah sama sekali. Di TradeWave kamu akan belajar bertahap dari dasar manajemen risiko, cara membaca struktur harga, hingga menyusun rencana transaksi sendiri tanpa harus punya latar belakang finansial.',
   },
   {
     q: 'Saya belum berusia 18 tahun, apakah masih bisa berinvestasi?',

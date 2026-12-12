@@ -5,7 +5,7 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react';
-import { BRAND_NAME } from '../data/landingData';
+import { BRAND_FULL_NAME, BRAND_NAME } from '../data/landingData';
 import { BrandLogo } from './Navbar';
 import TradingViewWidget from './TradingViewWidget';
 
@@ -99,8 +99,8 @@ export default function AuthModal({ mode, onClose }) {
               </h2>
               <p className="mt-1 text-[11px] text-[#94A3B8]">
                 {isSignup
-                  ? `Buat akun untuk mulai mengakses riset & modul di ${BRAND_NAME}`
-                  : `Masuk ke portal member & komunitas ${BRAND_NAME}`}
+                  ? `Buat akun untuk mulai mengakses riset & modul di ${BRAND_FULL_NAME} (${BRAND_NAME})`
+                  : `Masuk ke portal member & komunitas ${BRAND_FULL_NAME} (${BRAND_NAME})`}
               </p>
             </div>
 
@@ -270,7 +270,7 @@ export default function AuthModal({ mode, onClose }) {
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
                 <h4 className="mt-4 text-lg font-extrabold text-white">
-                  {isSignup ? 'Akun TRADEW Berhasil Dibuat!' : 'Berhasil Masuk!'}
+                  {isSignup ? `Akun ${BRAND_FULL_NAME} Berhasil Dibuat!` : 'Berhasil Masuk!'}
                 </h4>
                 <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
                   {isSignup

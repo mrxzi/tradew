@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Instagram, Mail, MessageCircle, Minus, Phone, Plus } from 'lucide-react';
-import { BRAND_NAME, FAQ_ITEMS } from '../data/landingData';
+import { BRAND_FULL_NAME, BRAND_NAME, FAQ_ITEMS } from '../data/landingData';
 import { BrandLogo } from './Navbar';
 import Reveal from './Reveal';
 
@@ -94,14 +94,14 @@ export default function PricingFaqFooter({ onOpenAuth }) {
               <a href="#faq" className="inline-flex items-center gap-2.5 text-white hover:opacity-90">
                 <BrandLogo className="h-6 w-7" />
                 <span className="text-sm font-medium text-slate-200">
-                  discord.gg/tradew
+                  discord.gg/tradewave
                 </span>
               </a>
 
               <p className="mt-5 max-w-sm text-xs leading-relaxed text-[#94A3B8]">
-                {BRAND_NAME} menyediakan tools, riset, komunitas dan edukasi mendalam saham &amp;
-                crypto. Ini merupakan one-stop solution untuk kamu belajar dan akses semua tools
-                yang kamu butuhkan untuk mulai hasilkan cuan.
+                {BRAND_FULL_NAME} ({BRAND_NAME}) menyediakan tools, riset, komunitas dan edukasi
+                mendalam saham &amp; crypto. Ini merupakan one-stop solution untuk kamu belajar dan
+                akses semua tools yang kamu butuhkan untuk mulai hasilkan cuan.
               </p>
             </div>
 
@@ -111,14 +111,14 @@ export default function PricingFaqFooter({ onOpenAuth }) {
               <div className="mt-4 flex items-center gap-4 text-white">
                 <a
                   href="#faq"
-                  aria-label="Instagram TRADEW"
+                  aria-label="Instagram TradeWave"
                   className="text-slate-200 transition-colors hover:text-white"
                 >
                   <Instagram className="h-5 w-5" />
                 </a>
                 <a
                   href="#faq"
-                  aria-label="Discord TRADEW"
+                  aria-label="Discord TradeWave"
                   className="text-slate-200 transition-colors hover:text-white"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
@@ -133,11 +133,11 @@ export default function PricingFaqFooter({ onOpenAuth }) {
               <h3 className="text-xs font-semibold text-white">Contact</h3>
               <div className="mt-4 space-y-3 text-xs text-slate-200">
                 <a
-                  href="mailto:official@tradew.id"
+                  href="mailto:official@tradewave.id"
                   className="flex items-center gap-2.5 transition-colors hover:text-white"
                 >
                   <Mail className="h-4 w-4 text-slate-300" />
-                  <span>official@tradew.id</span>
+                  <span>official@tradewave.id</span>
                 </a>
                 <a
                   href="tel:+6281234567890"

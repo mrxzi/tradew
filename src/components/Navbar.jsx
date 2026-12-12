@@ -5,16 +5,22 @@ export function BrandLogo({ className = 'w-7 h-7' }) {
   return (
     <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
       <path
-        d="M5.2 16.5C7.6 10.6 14.5 11.4 18.8 5.4L21.9 7.9C17.4 14.2 10.7 13.7 8.4 19.3L5.2 16.5Z"
-        fill="#FFFFFF"
+        d="M6 25L15 9"
+        stroke="#FFFFFF"
+        strokeWidth="4.2"
+        strokeLinecap="round"
       />
       <path
-        d="M9.4 22.8C12.2 16.2 20.1 17.1 24.8 10.2L27.9 12.8C23.1 19.8 15.2 19.1 12.6 25.5L9.4 22.8Z"
-        fill="#FFFFFF"
+        d="M13.5 27L23.5 7"
+        stroke="#FFFFFF"
+        strokeWidth="4.2"
+        strokeLinecap="round"
       />
       <path
-        d="M15.8 27.6C18.6 21.5 25.4 22.2 29.5 16.2L32.6 18.8C28.4 24.9 21.6 24.4 19.0 30.2L15.8 27.6Z"
-        fill="#FFFFFF"
+        d="M21 27L30 11"
+        stroke="#FFFFFF"
+        strokeWidth="4.2"
+        strokeLinecap="round"
       />
     </svg>
   );
