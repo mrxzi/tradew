@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #030509;
+  --color-surface: #0A0E17;
+  --color-royal-blue: #2563EB;
+  --color-emerald-neon: #00E676;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 100%;
+    background-color: #020306;
+    color: #FFFFFF;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 110%;
+    }
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Deep Royal Blue to Obsidian Hero Lighting */
+.bg-hero-spotlight {
+  background:
+    radial-gradient(ellipse 72% 52% at 50% -4%, rgba(37, 99, 235, 0.32) 0%, rgba(29, 78, 216, 0.14) 38%, transparent 76%);
+}
+
+/* Dual Soft Beam Spotlight for Benefit Section */
+.bg-benefit-beams {
+  background:
+    radial-gradient(ellipse 42% 38% at 38% 0%, rgba(37, 99, 235, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 38% at 62% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 72%);
+}
+
+/* Subtle architectural starry dots */
+.bg-starfield {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(147, 197, 253, 0.12) 1px, transparent 1px);
+  background-size: 120px 120px, 180px 180px;
+  background-position: 0 0, 50px 70px;
+}
+
+/* Glassmorphic surface */
+.glass-card {
+  background: linear-gradient(180deg, rgba(14, 19, 31, 0.78) 0%, rgba(7, 10, 17, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Apple-style Liquid Glass Navbar Surface (GPU opacity-friendly layer) */
+.liquid-glass-surface {
+  background: linear-gradient(180deg,
+      rgba(10, 14, 24, 0.5) 0%,
+      rgba(5, 8, 16, 0.62) 50%,
+      rgba(2, 4, 9, 0.74) 100%);
+  backdrop-filter: blur(28px) saturate(185%) brightness(0.88);
+  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(0.88);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.liquid-glass-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.01) 0%,
+      rgba(255, 255, 255, 0.05) 28%,
+      rgba(255, 255, 255, 0.01) 52%,
+      rgba(147, 197, 253, 0.045) 78%,
+      rgba(255, 255, 255, 0.01) 100%);
+}
+
+.liquid-glass-nav {
+  position: relative;
+  background: linear-gradient(180deg,
+      rgba(10, 14, 24, 0.5) 0%,
+      rgba(5, 8, 16, 0.62) 50%,
+      rgba(2, 4, 9, 0.74) 100%);
+  backdrop-filter: blur(28px) saturate(185%) brightness(0.88);
+  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(0.88);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Signature Royal Blue Glossy CTA Button */
+.btn-blue-glossy {
+  background: linear-gradient(180deg, #5C9BFF 0%, #2563EB 58%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(191, 219, 254, 0.58);
+  box-shadow:
+    0 6px 26px rgba(37, 99, 235, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.badge-blue-glossy {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #5C9BFF 0%, #2563EB 58%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(191, 219, 254, 0.62);
+  box-shadow:
+    0 8px 32px rgba(37, 99, 235, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.badge-blue-glossy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: badge-sheen 5.5s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+
+@keyframes badge-sheen {
+
+  0%,
+  72% {
+    transform: translateX(-160%) skewX(-20deg);
+    opacity: 0;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(320%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.98);
+    filter: blur(6px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-hero-enter {
+  opacity: 0;
+  animation: hero-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes aurora-drift {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(-16deg);
+  }
+
+  50% {
+    transform: translate3d(2%, 2.5%, 0) scale(1.04) rotate(-14deg);
+  }
+}
+
+.animate-aurora-drift {
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+@keyframes modal-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+.bg-web3-dots {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-aurora-drift,
+  .animate-float-slow,
+  .animate-float-slow-delay,
+  .animate-hero-enter,
+  .badge-blue-glossy::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+.btn-blue-glossy:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 38px rgba(59, 130, 246, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  filter: brightness(1.06);
+}
+
+/* Sleek Dark Glossy Form Input matching button bevel aesthetic */
+.input-glossy-dark {
+  background: linear-gradient(180deg, rgba(22, 30, 48, 0.72) 0%, rgba(10, 14, 24, 0.92) 100%);
+  border: 1px solid rgba(147, 197, 253, 0.18);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.input-glossy-dark:focus,
+.input-glossy-dark:focus-within {
+  border-color: rgba(96, 165, 250, 0.65);
+  box-shadow:
+    0 0 22px rgba(37, 99, 235, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Prevent browser autofill from turning dark inputs bright white */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0 1000px #0d1320 inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Bonus value amber pill glow */
+.badge-bonus-gold {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #FBBF24;
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.14);
+}
+
+/* Blue gradient headline accent */
+.text-blue-accent {
+  background: linear-gradient(90deg, #3B82F6 0%, #60A5FA 50%, #93C5FD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Smooth edge fade for horizontal marquees */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* Infinite marquee animations */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee-left,
+.marquee-container:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.animate-float-slow-delay {
+  animation: float-slow 6s ease-in-out 1.5s infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030509;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.5);
+}
