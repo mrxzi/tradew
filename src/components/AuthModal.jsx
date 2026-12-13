@@ -79,7 +79,7 @@ export default function AuthModal({ mode, onClose }) {
     >
       <div className="grid min-h-full w-full grid-cols-1 lg:h-dvh lg:grid-cols-12 lg:overflow-hidden">
         {/* LEFT PANEL: Clean Minimalist Auth Form (fits inside 1 screen on desktop) */}
-        <div className="relative flex flex-col justify-center bg-[#020306] px-5 py-6 sm:px-10 lg:col-span-5 lg:h-dvh lg:px-12 lg:py-6">
+        <div className="relative flex flex-col justify-center bg-[#020306] px-5 py-8 sm:px-10 lg:col-span-5 lg:h-dvh lg:px-12 lg:py-6">
           <div className="animate-modal-pop mx-auto w-full max-w-[360px]">
             <div className="text-center">
               <button

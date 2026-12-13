@@ -42,10 +42,8 @@ export default function Navbar({ onOpenAuth }) {
         style={{
           transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className={`relative mx-auto flex items-center justify-between rounded-2xl transition-[max-width,padding,transform] duration-[850ms] ${
-          scrolled
-            ? 'max-w-6xl translate-y-0.5 px-4 py-2.5 sm:px-6 sm:py-3.5'
-            : 'max-w-7xl translate-y-0 px-4 py-3 sm:px-6 sm:py-4'
+        className={`relative mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-3.5 py-2.5 transition-transform duration-[850ms] will-change-transform sm:px-6 sm:py-4 ${
+          scrolled ? 'translate-y-0.5 scale-[0.95]' : 'translate-y-0 scale-100'
         }`}
       >
         {/* Separate GPU-composited Liquid Glass background layer */}
@@ -69,7 +67,7 @@ export default function Navbar({ onOpenAuth }) {
             scrolled ? 'scale-[0.985]' : 'scale-100'
           }`}
         >
-          <BrandLogo className="h-7 w-7 sm:h-8 sm:w-8" />
+          <BrandLogo className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
           <span className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
             {BRAND_NAME}
           </span>

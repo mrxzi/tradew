@@ -1,86 +1,208 @@
-import React, { useState } from 'react';
-import { Instagram, Mail, MessageCircle, Minus, Phone, Plus } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ChevronDown, Instagram, Mail } from 'lucide-react';
 import { BRAND_FULL_NAME, BRAND_NAME, FAQ_ITEMS } from '../data/landingData';
 import { BrandLogo } from './Navbar';
-import Reveal from './Reveal';
 
-export default function PricingFaqFooter({ onOpenAuth }) {
+gsap.registerPlugin(ScrollTrigger);
+
+export default function PricingFaqFooter() {
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const faqSectionRef = useRef(null);
+  const headerRef = useRef(null);
+  const cardRefs = useRef([]);
+  const answerWrapRefs = useRef([]);
+  const answerInnerRefs = useRef([]);
+  const isInitialMount = useRef(true);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const cards = cardRefs.current.filter(Boolean);
+
+      gsap.fromTo(
+        headerRef.current,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          ease: 'expo.out',
+          scrollTrigger: {
+            trigger: headerRef.current,
+            start: 'top 86%',
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 26, scale: 0.985 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.08,
+          ease: 'expo.out',
+          scrollTrigger: {
+            trigger: cards[0],
+            start: 'top 85%',
+            once: true,
+          },
+        }
+      );
+    }, faqSectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    FAQ_ITEMS.forEach((_, idx) => {
+      const wrap = answerWrapRefs.current[idx];
+      const inner = answerInnerRefs.current[idx];
+      if (!wrap || !inner) return;
+
+      const isOpen = openFaqIdx === idx;
+      gsap.killTweensOf([wrap, inner]);
+
+      if (isInitialMount.current) {
+        gsap.set(wrap, { height: isOpen ? 'auto' : 0 });
+        gsap.set(inner, { opacity: isOpen ? 1 : 0, y: isOpen ? 0 : -6 });
+        return;
+      }
+
+      if (isOpen) {
+        gsap.to(wrap, {
+          height: 'auto',
+          duration: 0.42,
+          ease: 'power3.out',
+          overwrite: true,
+        });
+        gsap.fromTo(
+          inner,
+          { opacity: 0, y: -6 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.36,
+            delay: 0.06,
+            ease: 'power2.out',
+            overwrite: true,
+          }
+        );
+      } else {
+        gsap.to(inner, {
+          opacity: 0,
+          y: -4,
+          duration: 0.2,
+          ease: 'power2.in',
+          overwrite: true,
+        });
+        gsap.to(wrap, {
+          height: 0,
+          duration: 0.34,
+          ease: 'power3.inOut',
+          overwrite: true,
+        });
+      }
+    });
+
+    isInitialMount.current = false;
+  }, [openFaqIdx]);
 
   return (
     <>
-      {/* FAQ Section matching minimalist 2-column hairline design */}
-      <section id="faq" className="bg-[#020306] py-16 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
-            {/* Left Column: Heading, Subtext & Glossy Blue Button */}
-            <Reveal variant="left" className="lg:col-span-5">
-              <h2 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
-                Frequently
-                <br />
-                <span className="text-blue-accent">Asked Question</span>
-              </h2>
+      {/* Minimalist Dark Editorial FAQ Section with Smooth GSAP Motion */}
+      <section
+        ref={faqSectionRef}
+        id="faq"
+        className="relative bg-[#020306] py-16 sm:py-24"
+      >
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          {/* Clean Monochrome Header */}
+          <div ref={headerRef} className="text-center">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.22em] text-white/45 uppercase">
+              FAQ
+            </p>
+            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              Pertanyaan yang Sering Diajukan
+            </h2>
+            <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-[#8E98A8] sm:text-sm">
+              Tempat kita sama-sama belajar memahami market saham &amp; crypto dengan tenang,
+              bertukar sudut pandang, dan bertumbuh bareng di {BRAND_FULL_NAME} ({BRAND_NAME}).
+            </p>
+          </div>
 
-              <p className="mt-4 text-xs leading-relaxed text-[#94A3B8] sm:text-sm">
-                Pertanyaan yang sering diajukan.
-                <br />
-                Punya pertanyaan lain?
-              </p>
+          {/* Clean Monochrome Card Accordion Stack */}
+          <div className="mt-10 space-y-2.5 sm:mt-12 sm:space-y-3">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaqIdx === idx;
+              const numLabel = String(idx + 1).padStart(2, '0');
 
-              <button
-                type="button"
-                onClick={() => onOpenAuth('signup')}
-                className="btn-blue-glossy mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide cursor-pointer sm:text-sm"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Langsung aja tanya!
-              </button>
-            </Reveal>
-
-            {/* Right Column: Clean Hairline Accordion List (+ / -) */}
-            <Reveal variant="right" delay={100} className="lg:col-span-7">
-              <div className="border-t border-white/[0.1]">
-                {FAQ_ITEMS.map((item, idx) => {
-                  const isOpen = openFaqIdx === idx;
-                  return (
-                    <div
-                      key={item.q}
-                      className="border-b border-white/[0.1]"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
-                        className="group flex w-full items-center justify-between gap-6 py-5 text-left transition-colors hover:text-blue-300 cursor-pointer"
-                        aria-expanded={isOpen}
-                      >
-                        <span className="text-sm font-bold text-white transition-colors duration-200 group-hover:text-blue-200 sm:text-[15px]">
-                          {item.q}
-                        </span>
-                        <span className="shrink-0 text-slate-300 transition-transform duration-300">
-                          {isOpen ? (
-                            <Minus className="h-4 w-4" />
-                          ) : (
-                            <Plus className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
-                          )}
-                        </span>
-                      </button>
-
-                      <div
-                        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+              return (
+                <div
+                  key={item.q}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                  className={`group rounded-2xl border transition-colors duration-300 ${
+                    isOpen
+                      ? 'border-white/[0.16] bg-[#0B0E14]'
+                      : 'border-white/[0.07] bg-[#06080D] hover:border-white/[0.13] hover:bg-[#090C12]'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+                    className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left cursor-pointer sm:px-6 sm:py-5"
+                    aria-expanded={isOpen}
+                  >
+                    <div className="flex items-baseline gap-3.5 sm:gap-5">
+                      <span
+                        className={`shrink-0 font-mono text-xs tabular-nums transition-colors duration-300 ${
+                          isOpen ? 'text-white/85' : 'text-white/30 group-hover:text-white/55'
                         }`}
                       >
-                        <div className="overflow-hidden">
-                          <div className="pb-5 pr-8 text-xs leading-relaxed text-[#94A3B8] sm:text-sm">
-                            {item.a}
-                          </div>
-                        </div>
-                      </div>
+                        {numLabel}
+                      </span>
+                      <span
+                        className={`text-sm font-semibold leading-snug transition-colors duration-200 sm:text-[15.5px] ${
+                          isOpen ? 'text-white' : 'text-white/80 group-hover:text-white'
+                        }`}
+                      >
+                        {item.q}
+                      </span>
                     </div>
-                  );
-                })}
-              </div>
-            </Reveal>
+
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 transition-all duration-300 ${
+                        isOpen
+                          ? 'rotate-180 text-white'
+                          : 'rotate-0 text-white/35 group-hover:text-white/70'
+                      }`}
+                    />
+                  </button>
+
+                  <div
+                    ref={(el) => {
+                      answerWrapRefs.current[idx] = el;
+                    }}
+                    className="overflow-hidden"
+                  >
+                    <div
+                      ref={(el) => {
+                        answerInnerRefs.current[idx] = el;
+                      }}
+                      className="px-4 pb-5 pl-11 pr-6 text-xs leading-relaxed text-[#8E98A8] sm:px-6 sm:pb-5 sm:pl-[3.65rem] sm:pr-12 sm:text-sm"
+                    >
+                      {item.a}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -88,20 +210,20 @@ export default function PricingFaqFooter({ onOpenAuth }) {
       {/* Minimalist Dark Footer matching reference */}
       <footer className="bg-[#020306] pb-10 pt-12 sm:pb-12 sm:pt-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-12 md:gap-10">
-            {/* Column 1: Logo + Discord link + Description */}
-            <div className="col-span-2 md:col-span-5">
-              <a href="#faq" className="inline-flex items-center gap-2.5 text-white hover:opacity-90">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-12 md:gap-10">
+            {/* Column 1: Logo + Clean Brand Description */}
+            <div className="col-span-1 sm:col-span-2 md:col-span-5">
+              <a href="#" className="inline-flex items-center gap-2.5 text-white hover:opacity-90">
                 <BrandLogo className="h-6 w-7" />
-                <span className="text-sm font-medium text-slate-200">
-                  discord.gg/tradewave
+                <span className="text-base font-extrabold tracking-tight text-white">
+                  {BRAND_NAME}
                 </span>
               </a>
 
               <p className="mt-5 max-w-sm text-xs leading-relaxed text-[#94A3B8]">
-                {BRAND_FULL_NAME} ({BRAND_NAME}) menyediakan tools, riset, komunitas dan edukasi
-                mendalam saham &amp; crypto. Ini merupakan one-stop solution untuk kamu belajar dan
-                akses semua tools yang kamu butuhkan untuk mulai hasilkan cuan.
+                {BRAND_FULL_NAME} ({BRAND_NAME}) adalah ruang belajar bersama untuk memahami
+                pasar saham dan crypto secara lebih tenang dan terarah—lewat riset terstruktur,
+                edukasi bertahap, serta diskusi komunitas yang saling mendukung.
               </p>
             </div>
 
@@ -131,26 +253,19 @@ export default function PricingFaqFooter({ onOpenAuth }) {
             {/* Column 3: Contact */}
             <div className="col-span-1 md:col-span-4">
               <h3 className="text-xs font-semibold text-white">Contact</h3>
-              <div className="mt-4 space-y-3 text-xs text-slate-200">
+              <div className="mt-4 text-xs text-slate-200">
                 <a
-                  href="mailto:official@tradewave.id"
+                  href="mailto:tradewave.official@gmail.com"
                   className="flex items-center gap-2.5 transition-colors hover:text-white"
                 >
-                  <Mail className="h-4 w-4 text-slate-300" />
-                  <span>official@tradewave.id</span>
-                </a>
-                <a
-                  href="tel:+6281234567890"
-                  className="flex items-center gap-2.5 transition-colors hover:text-white"
-                >
-                  <Phone className="h-4 w-4 text-slate-300" />
-                  <span>0812 3456 7890</span>
+                  <Mail className="h-4 w-4 shrink-0 text-slate-300" />
+                  <span className="break-all">tradewave.official@gmail.com</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="mt-14 flex flex-wrap items-center justify-end gap-6 border-t border-white/[0.1] pt-6 text-[11px] text-[#94A3B8]">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-6 border-t border-white/[0.1] pt-6 text-[11px] text-[#94A3B8] sm:mt-14 sm:justify-end">
             <a href="#faq" className="transition-colors hover:text-white">
               Terms &amp; Condition
             </a>

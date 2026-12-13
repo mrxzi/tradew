@@ -237,17 +237,69 @@
   background-size: 20px 20px;
 }
 
+@keyframes web3-slide-down {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes web3-slide-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.985);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-web3-down {
+  animation: web3-slide-down 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-web3-up {
+  animation: web3-slide-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes curve-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-curve-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: curve-draw 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .animate-aurora-drift,
   .animate-float-slow,
   .animate-float-slow-delay,
   .animate-hero-enter,
+  .animate-web3-down,
+  .animate-web3-up,
+  .animate-curve-draw,
   .badge-blue-glossy::after {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }
 

@@ -1,72 +1,91 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { ArrowUpRight } from 'lucide-react';
 import AmbientBackdrop from './AmbientBackdrop';
-
-const BTC_ENTRY_USD = 42000;
-const FALLBACK_BTC_USD = 47700;
+import { BTC_ENTRY_USD, useLiveBtcPrice } from '../hooks/useLiveBtcPrice';
+import { BtcIcon } from './PortfolioShowcase';
 
 function formatLiveUsd(value) {
   return `$${Math.round(value).toLocaleString('en-US')}`;
 }
 
-function formatRoi(entry, current) {
-  const pct = ((current - entry) / entry) * 100;
+function formatRoi(entry, current, leverage = 1) {
+  const pct = ((current - entry) / entry) * 100 * leverage;
   const sign = pct >= 0 ? '+' : '';
   return `${sign}${pct.toFixed(2)}%`;
 }
 
 export default function HeroSection({ onOpenAuth }) {
-  const [btcPrice, setBtcPrice] = useState(FALLBACK_BTC_USD);
+  const btcPrice = useLiveBtcPrice();
+  const heroRef = useRef(null);
+  const cardsRef = useRef([]);
+  const floatRef = useRef([]);
+  const headlineRef = useRef(null);
+  const badgeRef = useRef(null);
+  const subRef = useRef(null);
+  const ctaRef = useRef(null);
 
   useEffect(() => {
-    let active = true;
-    let timerId = null;
-    let consecutiveFailures = 0;
+    const ctx = gsap.context(() => {
+      const cards = cardsRef.current.filter(Boolean);
+      const floats = floatRef.current.filter(Boolean);
 
-    async function fetchLiveBtc() {
-      if (document.hidden) {
-        scheduleNext(5000);
-        return;
-      }
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
-      try {
-        const res = await fetch('/api/indodax/api/ticker/btcusdt', {
-          signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined,
+      tl.fromTo(
+        headlineRef.current,
+        { opacity: 0, y: 26 },
+        { opacity: 1, y: 0, duration: 0.9 },
+        0.05
+      )
+        .fromTo(
+          badgeRef.current,
+          { opacity: 0, y: 22, scale: 0.94 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.9 },
+          0.18
+        )
+        .fromTo(
+          subRef.current,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.8 },
+          0.3
+        )
+        .fromTo(
+          ctaRef.current,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.8 },
+          0.42
+        )
+        .fromTo(
+          cards,
+          { opacity: 0, x: -32, y: 14 },
+          { opacity: 1, x: 0, y: 0, duration: 0.95, stagger: 0.12 },
+          0.12
+        );
+
+      // Gentle independent ambient float on desktop only (zero scroll interference)
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        floats.forEach((el, idx) => {
+          gsap.to(el, {
+            y: -5,
+            duration: 2.8 + idx * 0.4,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 0.8 + idx * 0.35,
+          });
         });
-        if (!res.ok) throw new Error('bad-status');
-        const json = await res.json();
-        const parsed = Number(json?.ticker?.last);
-        if (active && Number.isFinite(parsed) && parsed > 0) {
-          consecutiveFailures = 0;
-          setBtcPrice(parsed);
-        }
-      } catch {
-        consecutiveFailures += 1;
       }
+    }, heroRef);
 
-      // Back off up to 30s when server is unreachable to avoid console spam
-      const nextDelay = Math.min(30000, 5000 * Math.pow(2, consecutiveFailures));
-      scheduleNext(nextDelay);
-    }
-
-    function scheduleNext(delay) {
-      if (!active) return;
-      timerId = setTimeout(fetchLiveBtc, delay);
-    }
-
-    fetchLiveBtc();
-
-    return () => {
-      active = false;
-      if (timerId) clearTimeout(timerId);
-    };
+    return () => ctx.revert();
   }, []);
 
   const alphaCards = [
     {
       symbol: 'BTC',
       sub: 'Bitcoin',
-      roi: formatRoi(BTC_ENTRY_USD, btcPrice),
+      roi: formatRoi(BTC_ENTRY_USD, btcPrice, 20),
       entry: '$42K',
       target: formatLiveUsd(btcPrice),
       offsetClass: 'sm:ml-0',
@@ -74,23 +93,17 @@ export default function HeroSection({ onOpenAuth }) {
         'from-[#262319]/95 via-[#111216]/80 to-[#05070B]/20 border-amber-200/15',
       icon: (
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-gradient-to-br from-[#23190C] to-[#0D0A06] shadow-inner">
-          <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none">
-            <circle cx="16" cy="16" r="13" fill="#F7931A" />
-            <path
-              d="M20.6 14.3c.3-1.9-1.2-2.9-3.2-3.6l.6-2.6-1.6-.4-.6 2.5c-.4-.1-.9-.2-1.3-.3l.6-2.5-1.6-.4-.6 2.6c-.3-.1-.7-.2-1-.2l-2.2-.5-.4 1.7s1.2.3 1.2.3c.6.2.7.6.7.9l-.7 3c0 0 .1 0 .2.1h-.2l-1 4.1c-.1.2-.3.5-.7.4 0 0-1.2-.3-1.2-.3l-.8 1.8 2.1.5c.4.1.8.2 1.2.3l-.7 2.6 1.6.4.6-2.6c.4.1.9.2 1.3.3l-.6 2.6 1.6.4.7-2.6c2.7.5 4.7.3 5.5-2.1.7-1.9 0-3.1-1.4-3.8 1-.2 1.8-.9 2-2.3zm-3.6 5c-.5 1.9-3.7.9-4.7.6l.8-3.4c1 .3 4.4.8 3.9 2.8zm.5-5c-.4 1.8-3.1.9-4 .6l.8-3.1c.9.2 3.7.7 3.2 2.5z"
-              fill="#FFFFFF"
-            />
-          </svg>
+          <BtcIcon className="h-7 w-7" />
         </div>
       ),
     },
     {
       symbol: 'WBSA',
       sub: 'BSA Logistics',
-      roi: '+200%',
+      roi: '+855.36%',
       entry: 'Rp148',
-      target: 'Rp444',
-      offsetClass: 'sm:ml-4',
+      target: 'Rp1,605',
+      offsetClass: 'lg:ml-4',
       gradientClass:
         'from-[#2A1115]/95 via-[#140B0E]/85 to-[#05070B]/20 border-red-400/20',
       icon: (
@@ -106,10 +119,11 @@ export default function HeroSection({ onOpenAuth }) {
     {
       symbol: 'ANDA',
       sub: 'Andalan Artha Primanusa Tbk',
-      roi: '+267.7%',
-      entry: 'Rp189',
-      target: 'Rp695',
-      offsetClass: 'sm:ml-8',
+      roi: 'Upcoming',
+      isPending: true,
+      pendingLabel: 'Launch',
+      pendingSub: 'Senin Ini',
+      offsetClass: 'lg:ml-8',
       gradientClass:
         'from-[#261D13]/95 via-[#14100B]/85 to-[#05070B]/20 border-amber-300/20',
       icon: (
@@ -125,7 +139,10 @@ export default function HeroSection({ onOpenAuth }) {
   ];
 
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-[#020306] pt-24 pb-14 sm:pt-32 sm:pb-20">
+    <section
+      ref={heroRef}
+      className="relative flex min-h-dvh items-center overflow-hidden bg-[#020306] pt-24 pb-14 sm:pt-32 sm:pb-20"
+    >
       {/* Volumetric Blue Backdrop scoped strictly to Home / Hero */}
       <AmbientBackdrop />
       <div className="bg-hero-spotlight pointer-events-none absolute inset-0 z-0" />
@@ -141,37 +158,60 @@ export default function HeroSection({ onOpenAuth }) {
             {alphaCards.map((card, idx) => (
               <div
                 key={card.symbol}
-                className={`animate-hero-enter w-full max-w-[385px] ${card.offsetClass}`}
-                style={{ animationDelay: `${idx * 110}ms` }}
+                ref={(el) => {
+                  cardsRef.current[idx] = el;
+                }}
+                className={`w-full max-w-[385px] ${card.offsetClass}`}
               >
                 <div
-                  style={{
-                    transform: 'rotateY(7deg) rotateZ(1.4deg)',
-                    WebkitMaskImage:
-                      'linear-gradient(to right, black 0%, black 74%, transparent 100%)',
-                    maskImage:
-                      'linear-gradient(to right, black 0%, black 74%, transparent 100%)',
+                  ref={(el) => {
+                    floatRef.current[idx] = el;
                   }}
-                  className={`relative flex w-full items-center overflow-hidden rounded-xl border bg-gradient-to-r px-3 py-2.5 shadow-[0_14px_35px_rgba(0,0,0,0.55)] transition-transform duration-300 lg:hover:scale-[1.02] sm:px-3.5 ${card.gradientClass}`}
                 >
-                  {card.icon}
+                  <div
+                    style={{
+                      transform: 'rotateY(7deg) rotateZ(1.4deg)',
+                      WebkitMaskImage:
+                        'linear-gradient(to right, black 0%, black 84%, transparent 100%)',
+                      maskImage:
+                        'linear-gradient(to right, black 0%, black 84%, transparent 100%)',
+                    }}
+                    className={`relative flex w-full items-center overflow-hidden rounded-xl border bg-gradient-to-r px-3 py-2.5 shadow-[0_14px_35px_rgba(0,0,0,0.55)] transition-transform duration-300 lg:hover:scale-[1.02] sm:px-3.5 ${card.gradientClass}`}
+                  >
+                    {card.icon}
 
-                  <div className="ml-2.5 min-w-[78px] max-w-[104px] sm:ml-3 sm:min-w-[90px] sm:max-w-[120px]">
-                    <p className="text-xs font-bold tracking-tight text-white sm:text-sm">{card.symbol}</p>
-                    <p className="truncate text-[10px] text-slate-400 sm:text-[11px]">{card.sub}</p>
-                  </div>
+                    <div className="ml-2.5 min-w-[78px] max-w-[104px] sm:ml-3 sm:min-w-[90px] sm:max-w-[120px]">
+                      <p className="text-xs font-bold tracking-tight text-white sm:text-sm">
+                        {card.symbol}
+                      </p>
+                      <p className="truncate text-[10px] text-slate-400 sm:text-[11px]">
+                        {card.sub}
+                      </p>
+                    </div>
 
-                  <div className="mx-2.5 h-8 w-px shrink-0 bg-white/12 sm:mx-3" />
+                    <div className="mx-2.5 h-8 w-px shrink-0 bg-white/12 sm:mx-3" />
 
-                  <div className="relative z-10 pr-2 sm:pr-6">
-                    <p className="font-mono text-xs font-extrabold tracking-tight text-[#00FF66] tabular-nums sm:text-sm">
-                      {card.roi}
-                    </p>
-                    <p className="mt-0.5 text-[10px] text-slate-300 tabular-nums sm:text-[11px]">
-                      <span className="font-bold text-white">Calls</span>{' '}
-                      <span className="text-slate-400">in {card.entry} &gt;</span>{' '}
-                      <span className="font-bold text-white">{card.target}</span>
-                    </p>
+                    <div className="relative z-10 pr-2 sm:pr-6">
+                      <p
+                        className={`font-mono text-xs font-extrabold tracking-tight tabular-nums sm:text-sm ${
+                          card.isPending ? 'text-amber-300' : 'text-[#00FF66]'
+                        }`}
+                      >
+                        {card.roi}
+                      </p>
+                      {card.isPending ? (
+                        <p className="mt-0.5 text-[10px] text-slate-300 sm:text-[11px]">
+                          <span className="font-bold text-white">{card.pendingLabel}</span>{' '}
+                          <span className="text-slate-400">{card.pendingSub}</span>
+                        </p>
+                      ) : (
+                        <p className="mt-0.5 text-[10px] text-slate-300 tabular-nums sm:text-[11px]">
+                          <span className="font-bold text-white">Entry</span>{' '}
+                          <span className="text-slate-400">in {card.entry} &gt;</span>{' '}
+                          <span className="font-bold text-white">{card.target}</span>
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -180,32 +220,32 @@ export default function HeroSection({ onOpenAuth }) {
 
           {/* Right Column: Headline, Subheadline & CTAs */}
           <div className="order-1 text-center lg:order-2 lg:col-span-7 lg:text-left">
-            <h1 className="text-[1.7rem] font-bold leading-[1.3] tracking-[-0.02em] text-white sm:text-5xl sm:leading-[1.25] lg:text-[3.25rem]">
+            <h1 className="font-bold tracking-[-0.02em] text-white">
               <span
-                className="animate-hero-enter inline-block"
-                style={{ animationDelay: '80ms' }}
+                ref={headlineRef}
+                className="block text-[1.35rem] leading-[1.2] sm:text-4xl lg:text-[2.35rem] xl:text-[2.95rem]"
               >
-                Strategi Profit Miliaran
-              </span>{' '}
+                Strategi Profit Jutaan Dari
+              </span>
               <span
-                className="animate-hero-enter badge-blue-glossy my-1 inline-block rounded-xl px-3.5 py-1 font-bold tracking-[-0.02em] text-white sm:rounded-2xl sm:px-5 sm:py-1.5"
-                style={{ animationDelay: '180ms' }}
+                ref={badgeRef}
+                className="badge-blue-glossy mt-2 inline-block rounded-xl px-4 py-1 text-[1.3rem] leading-[1.2] font-bold tracking-[-0.02em] text-white sm:mt-2.5 sm:rounded-2xl sm:px-5 sm:py-1.5 sm:text-4xl lg:text-[2.25rem] xl:text-[2.85rem]"
               >
                 Investasi dan Trading
               </span>
             </h1>
 
             <p
-              className="animate-hero-enter mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300/90 sm:mt-5 sm:text-base lg:mx-0"
-              style={{ animationDelay: '280ms' }}
+              ref={subRef}
+              className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300/90 sm:mt-5 sm:text-base lg:mx-0"
             >
               Akses riset, edukasi, trade setup, dan komunitas yang membantu kamu membaca market
               dan menyusun keputusan sendiri.
             </p>
 
             <div
-              className="animate-hero-enter mt-7 flex justify-center sm:mt-8 lg:justify-start"
-              style={{ animationDelay: '380ms' }}
+              ref={ctaRef}
+              className="mt-7 flex justify-center sm:mt-8 lg:justify-start"
             >
               <button
                 type="button"

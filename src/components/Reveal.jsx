@@ -1,4 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function Reveal({
   children,
@@ -7,49 +12,40 @@ export default function Reveal({
   variant = 'up', // 'up' | 'left' | 'right' | 'scale'
 }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(el);
-        }
-      },
-      {
-        threshold: 0.05,
-        rootMargin: '0px',
-      }
-    );
+    const fromVars = {
+      up: { opacity: 0, y: 24 },
+      left: { opacity: 0, x: -24 },
+      right: { opacity: 0, x: 24 },
+      scale: { opacity: 0, y: 16, scale: 0.96 },
+    }[variant];
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(el, fromVars, {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        duration: 0.7,
+        delay: delay / 1000,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%',
+          once: true,
+        },
+      });
+    }, ref);
 
-  const hiddenTransform = {
-    up: 'translate-y-5',
-    left: '-translate-x-5',
-    right: 'translate-x-5',
-    scale: 'translate-y-3 scale-[0.97]',
-  }[variant];
+    return () => ctx.revert();
+  }, [delay, variant]);
 
   return (
-    <div
-      ref={ref}
-      style={{
-        transitionDelay: `${delay}ms`,
-        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      }}
-      className={`transition-[opacity,transform] duration-[600ms] ${
-        visible
-          ? 'translate-x-0 translate-y-0 scale-100 opacity-100'
-          : `opacity-0 ${hiddenTransform}`
-      } ${className}`}
-    >
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

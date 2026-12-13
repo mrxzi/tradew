@@ -1,226 +1,239 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
+gsap.ticker.lagSmoothing(0);
 
 const LETTER_PATHS = [
   {
     id: 'T',
     d: 'M 374 85 H 442 V 100 H 416 V 175 H 400 V 100 H 374 Z',
-    start: 0.16,
-    end: 0.48,
   },
   {
     id: 'W',
     d: 'M 456 85 H 472 L 489 152 L 506 85 H 519 L 536 152 L 553 85 H 568 L 544 175 H 529 L 512 112 L 495 175 H 480 Z',
-    start: 0.3,
-    end: 0.64,
   },
   {
     id: 'V',
     d: 'M 580 85 H 597 L 618 154 L 639 85 H 656 L 626 175 H 610 Z',
-    start: 0.44,
-    end: 0.78,
   },
 ];
 
 const VERTICAL_GUIDES = [374, 442, 456, 568, 580, 656];
 
-function clamp01(val) {
-  return Math.max(0, Math.min(1, val));
-}
-
-function rangeProgress(progress, start, end) {
-  return clamp01((progress - start) / (end - start));
-}
-
 export default function BrandScrollShowcase() {
-  const containerRef = useRef(null);
-  const [progress, setProgress] = useState(0);
+  const sectionRef = useRef(null);
+  const svgWrapRef = useRef(null);
+  const gridRef = useRef(null);
+  const glowRef = useRef(null);
+  const logoLinesRef = useRef([]);
+  const lettersRef = useRef([]);
 
   useEffect(() => {
-    let rafId = null;
-    let targetProgress = 0;
-    let currentProgress = 0;
+    const ctx = gsap.context(() => {
+      const logoPaths = logoLinesRef.current.filter(Boolean);
+      const letterPaths = lettersRef.current.filter(Boolean);
 
-    const computeTarget = () => {
-      const el = containerRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const leadIn = window.innerHeight * 0.45;
-      const totalTravel = Math.max(1, el.offsetHeight - window.innerHeight + leadIn);
-      targetProgress = clamp01((leadIn - rect.top) / totalTravel);
-    };
+      gsap.set(svgWrapRef.current, { scale: 0.93 });
+      gsap.set(gridRef.current, { opacity: 0 });
+      gsap.set(glowRef.current, { opacity: 0.14, scale: 0.9 });
+      gsap.set(logoPaths, { strokeDashoffset: 1, opacity: 0 });
+      gsap.set(letterPaths, { strokeDashoffset: 1, strokeOpacity: 0, fillOpacity: 0 });
 
-    const tick = () => {
-      const diff = targetProgress - currentProgress;
-      if (Math.abs(diff) > 0.0005) {
-        currentProgress += diff * 0.065;
-        setProgress(currentProgress);
-        rafId = requestAnimationFrame(tick);
-      } else {
-        currentProgress = targetProgress;
-        setProgress(currentProgress);
-        rafId = null;
-      }
-    };
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: '+=2200',
+          pin: true,
+          scrub: 1.8,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
 
-    const onScroll = () => {
-      computeTarget();
-      if (rafId === null) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
+      // Gentle continuous cinematic scale forward
+      tl.to(
+        svgWrapRef.current,
+        { scale: 1.02, duration: 3.8, ease: 'power1.inOut' },
+        0
+      );
 
-    computeTarget();
-    currentProgress = targetProgress;
-    setProgress(currentProgress);
+      // Step 1: Blueprint construction grid fades in
+      tl.to(gridRef.current, { opacity: 1, duration: 0.85, ease: 'power2.out' }, 0);
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
+      // Step 2: 3 slanted logo lines draw smoothly without static start dots
+      tl.set(logoPaths, { opacity: 1 }, 0.28);
+      tl.to(
+        logoPaths,
+        {
+          strokeDashoffset: 0,
+          duration: 1.25,
+          stagger: 0.2,
+          ease: 'power2.inOut',
+        },
+        0.28
+      );
+
+      // Step 3: T -> W -> V wireframe outline draws stroke-by-stroke
+      tl.set(letterPaths, { strokeOpacity: 1 }, 0.95);
+      tl.to(
+        letterPaths,
+        {
+          strokeDashoffset: 0,
+          duration: 1.65,
+          stagger: 0.48,
+          ease: 'power2.inOut',
+        },
+        0.95
+      );
+
+      // Step 4: Solid white fill illuminates with soft blue halo and blueprint dims softly
+      tl.to(
+        letterPaths,
+        {
+          fillOpacity: 1,
+          duration: 1.15,
+          stagger: 0.14,
+          ease: 'power2.out',
+        },
+        2.85
+      );
+      tl.to(
+        glowRef.current,
+        { opacity: 0.7, scale: 1.08, duration: 1.15, ease: 'power2.out' },
+        2.85
+      );
+      tl.to(gridRef.current, { opacity: 0.4, duration: 1.0, ease: 'power1.out' }, 3.05);
+      tl.to({}, { duration: 0.55 });
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
-
-  const gridOpacity = rangeProgress(progress, 0.0, 0.25);
-  const logoDraw = rangeProgress(progress, 0.04, 0.42);
-  const wordFill = rangeProgress(progress, 0.72, 0.94);
 
   return (
     <section
-      ref={containerRef}
+      ref={sectionRef}
       aria-label="TWV TradeWave Brand Scroll Reveal"
-      className="relative h-[280vh] bg-[#020306]"
+      className="relative flex h-dvh w-full items-center justify-center overflow-hidden bg-[#020306] px-3 sm:px-4"
     >
-      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-3 sm:px-4">
-        {/* Smooth radial glow without heavy CSS blur filter */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[620px] -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
-          style={{
-            opacity: 0.18 + wordFill * 0.45,
-            background:
-              'radial-gradient(ellipse 55% 50% at 50% 50%, rgba(37, 99, 235, 0.28) 0%, rgba(29, 78, 216, 0.08) 45%, rgba(2, 3, 6, 0) 75%)',
-          }}
-        />
+      {/* Smooth radial glow without heavy CSS blur filter */}
+      <div
+        ref={glowRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[620px] -translate-x-1/2 -translate-y-1/2"
+        style={{
+          background:
+            'radial-gradient(ellipse 55% 50% at 50% 50%, rgba(37, 99, 235, 0.3) 0%, rgba(29, 78, 216, 0.08) 45%, rgba(2, 3, 6, 0) 75%)',
+        }}
+      />
 
-        <div className="relative w-full max-w-5xl">
-          <svg
-            viewBox="165 25 570 210"
-            className="h-auto w-full scale-[1.14] select-none sm:scale-100"
-            fill="none"
-          >
-            <defs>
-              <linearGradient id="guideFadeH" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="rgba(255,255,255,0)" />
-                <stop offset="15%" stopColor="rgba(255,255,255,0.13)" />
-                <stop offset="85%" stopColor="rgba(255,255,255,0.13)" />
-                <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-              </linearGradient>
-              <linearGradient id="guideFadeV" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgba(255,255,255,0)" />
-                <stop offset="22%" stopColor="rgba(255,255,255,0.11)" />
-                <stop offset="78%" stopColor="rgba(255,255,255,0.11)" />
-                <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-              </linearGradient>
-              <linearGradient id="guideFadeDiag" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="rgba(255,255,255,0)" />
-                <stop offset="50%" stopColor="rgba(255,255,255,0.12)" />
-                <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-              </linearGradient>
-            </defs>
+      <div ref={svgWrapRef} className="relative w-full max-w-5xl will-change-transform">
+        <svg
+          viewBox="185 25 530 210"
+          className="h-auto w-full select-none"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="guideFadeH" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="rgba(255,255,255,0)" />
+              <stop offset="15%" stopColor="rgba(255,255,255,0.13)" />
+              <stop offset="85%" stopColor="rgba(255,255,255,0.13)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+            </linearGradient>
+            <linearGradient id="guideFadeV" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgba(255,255,255,0)" />
+              <stop offset="22%" stopColor="rgba(255,255,255,0.11)" />
+              <stop offset="78%" stopColor="rgba(255,255,255,0.11)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+            </linearGradient>
+            <linearGradient id="guideFadeDiag" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="rgba(255,255,255,0)" />
+              <stop offset="50%" stopColor="rgba(255,255,255,0.12)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+            </linearGradient>
+          </defs>
 
-            {/* Architectural Blueprint Construction Lines */}
-            <g style={{ opacity: gridOpacity * (1 - wordFill * 0.45) }}>
-              <line x1="110" y1="85" x2="810" y2="85" stroke="url(#guideFadeH)" strokeWidth="1" />
-              <line x1="110" y1="175" x2="810" y2="175" stroke="url(#guideFadeH)" strokeWidth="1" />
+          {/* Architectural Blueprint Construction Lines */}
+          <g ref={gridRef}>
+            <line x1="110" y1="85" x2="810" y2="85" stroke="url(#guideFadeH)" strokeWidth="1" />
+            <line x1="110" y1="175" x2="810" y2="175" stroke="url(#guideFadeH)" strokeWidth="1" />
 
-              {VERTICAL_GUIDES.map((x) => (
-                <line
-                  key={x}
-                  x1={x}
-                  y1="15"
-                  x2={x}
-                  y2="245"
-                  stroke="url(#guideFadeV)"
-                  strokeWidth="1"
-                />
-              ))}
-
-              {/* Diagonal X-guide lines centered behind the emblem */}
+            {VERTICAL_GUIDES.map((x) => (
               <line
-                x1="175"
-                y1="10"
-                x2="415"
-                y2="250"
-                stroke="url(#guideFadeDiag)"
+                key={x}
+                x1={x}
+                y1="15"
+                x2={x}
+                y2="245"
+                stroke="url(#guideFadeV)"
                 strokeWidth="1"
               />
-              <line
-                x1="415"
-                y1="10"
-                x2="175"
-                y2="250"
-                stroke="url(#guideFadeDiag)"
-                strokeWidth="1"
-              />
-            </g>
+            ))}
 
-            {/* 3 Simple Slanted Lines Emblem centered to the left of TWV */}
-            <g
-              transform="translate(230, 68) scale(3.45)"
-              style={{ opacity: logoDraw > 0.005 ? 1 : 0 }}
-            >
-              <path
-                d="M6 25L15 9"
-                pathLength="1"
-                stroke={`rgba(255,255,255,${0.25 + logoDraw * 0.75})`}
-                strokeWidth="4.2"
-                strokeLinecap="round"
-                strokeDasharray="1 2"
-                strokeDashoffset={1 - logoDraw}
-              />
-              <path
-                d="M13.5 27L23.5 7"
-                pathLength="1"
-                stroke={`rgba(255,255,255,${0.25 + logoDraw * 0.75})`}
-                strokeWidth="4.2"
-                strokeLinecap="round"
-                strokeDasharray="1 2"
-                strokeDashoffset={1 - logoDraw}
-              />
-              <path
-                d="M21 27L30 11"
-                pathLength="1"
-                stroke={`rgba(255,255,255,${0.25 + logoDraw * 0.75})`}
-                strokeWidth="4.2"
-                strokeLinecap="round"
-                strokeDasharray="1 2"
-                strokeDashoffset={1 - logoDraw}
-              />
-            </g>
+            <line
+              x1="175"
+              y1="10"
+              x2="415"
+              y2="250"
+              stroke="url(#guideFadeDiag)"
+              strokeWidth="1"
+            />
+            <line
+              x1="415"
+              y1="10"
+              x2="175"
+              y2="250"
+              stroke="url(#guideFadeDiag)"
+              strokeWidth="1"
+            />
+          </g>
 
-            {/* TWV Blueprint Wireframe-to-Solid Lettering */}
-            {LETTER_PATHS.map((letter) => {
-              const draw = rangeProgress(progress, letter.start, letter.end);
-              return (
-                <path
-                  key={letter.id}
-                  d={letter.d}
-                  fillRule="evenodd"
-                  pathLength="1"
-                  stroke="rgba(255, 255, 255, 0.92)"
-                  strokeOpacity={draw > 0.005 ? 1 : 0}
-                  strokeWidth="1.4"
-                  strokeLinejoin="round"
-                  strokeDasharray="1 2"
-                  strokeDashoffset={1 - draw}
-                  fill={`rgba(255, 255, 255, ${wordFill})`}
-                />
-              );
-            })}
-          </svg>
-        </div>
+          {/* 3 Simple Slanted Lines Emblem centered to the left of TWV */}
+          <g transform="translate(230, 68) scale(3.45)">
+            {[
+              'M6 25L15 9',
+              'M13.5 27L23.5 7',
+              'M21 27L30 11',
+            ].map((d, idx) => (
+              <path
+                key={d}
+                ref={(el) => {
+                  logoLinesRef.current[idx] = el;
+                }}
+                d={d}
+                pathLength="1"
+                stroke="#FFFFFF"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+                strokeDasharray="1 2"
+                strokeDashoffset="1"
+              />
+            ))}
+          </g>
+
+          {/* TWV Blueprint Wireframe-to-Solid Lettering */}
+          {LETTER_PATHS.map((letter, idx) => (
+            <path
+              key={letter.id}
+              ref={(el) => {
+                lettersRef.current[idx] = el;
+              }}
+              d={letter.d}
+              fillRule="evenodd"
+              pathLength="1"
+              stroke="rgba(255, 255, 255, 0.92)"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+              strokeDasharray="1 2"
+              strokeDashoffset="1"
+              fill="#FFFFFF"
+              fillOpacity="0"
+            />
+          ))}
+        </svg>
       </div>
     </section>
   );

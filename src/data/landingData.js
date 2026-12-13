@@ -445,23 +445,23 @@ export const PRICING_DATA = {
 
 export const FAQ_ITEMS = [
   {
-    q: 'Apakah investasi di saham dan crypto bisa membuat cepat kaya?',
-    a: 'Tidak. Di sini, kami tidak menjanjikan kalian akan cepat kaya dalam beberapa bulan. Kami mengajarkan cara berinvestasi dengan benar, serta bagaimana mempertahankan dan membangun kekayaan secara berkelanjutan.',
+    q: 'Apa fokus utama di komunitas TradeWave (TWV)?',
+    a: 'Di sini kita sama-sama belajar memahami cara kerja market saham dan crypto secara sehat. Fokus utama kami murni pada edukasi, berbagi sudut pandang riset, dan membangun pola pikir yang lebih tenang saat menghadapi market.',
   },
   {
-    q: 'Apakah bisa trading kalau saya sibuk?',
-    a: 'Bisa. Seluruh riset, ringkasan market harian, dan panduan setup di TradeWave (TWV) disusun ringkas dan terstruktur agar tetap bisa diikuti meski kamu sibuk bekerja atau kuliah.',
+    q: 'Apakah belajar di sini menjanjikan hasil yang instan?',
+    a: 'Tentu tidak. Kami percaya perjalanan memahami market butuh waktu, latihan, dan kesabaran. Di komunitas ini, kita saling mengingatkan untuk selalu mendahulukan manajemen risiko dan konsistensi jangka panjang.',
   },
   {
-    q: 'Saya tidak punya pengetahuan tentang saham, crypto, dan investasi, apakah itu masalah?',
-    a: 'Tidak masalah sama sekali. Di TradeWave kamu akan belajar bertahap dari dasar manajemen risiko, cara membaca struktur harga, hingga menyusun rencana transaksi sendiri tanpa harus punya latar belakang finansial.',
+    q: 'Apa saja yang biasa dipelajari dan didiskusikan bersama?',
+    a: 'Kita membahas dunia Crypto maupun Saham Indonesia dengan bahasa yang membumi—mulai dari cara membaca struktur harga, memahami kondisi makro, hingga saling berbagi catatan belajar dan evaluasi bersama.',
   },
   {
-    q: 'Saya belum berusia 18 tahun, apakah masih bisa berinvestasi?',
-    a: 'Kamu tetap bisa belajar memahami cara kerja market sejak dini. Untuk eksekusi transaksi di sekuritas atau exchange resmi, tetap mengikuti batas usia minimum regulasi yang berlaku.',
+    q: 'Saya benar-benar pemula dan sibuk bekerja/kuliah, apakah bisa mengikuti?',
+    a: 'Tentu bisa. Pembahasannya dirangkai bertahap dan santai agar kamu tetap bisa belajar pelan-pelan di waktu luang, tanpa tekanan dan tetap mengikuti ritme keseharianmu.',
   },
   {
-    q: 'Berapa banyak trading call per hari?',
-    a: 'Kami fokus pada kualitas, bukan kuantitas. Tim riset hanya membagikan setup dengan probabilitas dan rasio risk-reward terukur saat struktur market memang memberikan konfirmasi.',
+    q: 'Bagaimana suasana belajar di dalam komunitas ini?',
+    a: 'Terbuka, ramah, dan saling mendukung. Tidak ada pertanyaan yang terlalu dasar—kita semua di sini sama-sama belajar, bertukar perspektif, dan bertumbuh bareng di satu lingkungan yang positif.',
   },
 ];
