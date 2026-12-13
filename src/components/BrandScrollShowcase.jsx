@@ -143,7 +143,7 @@ export default function BrandScrollShowcase() {
 
       <div ref={svgWrapRef} className="relative w-full max-w-5xl will-change-transform">
         <svg
-          viewBox="185 25 530 210"
+          viewBox="180 25 530 210"
           className="h-auto w-full select-none"
           fill="none"
         >

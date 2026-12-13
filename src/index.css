@@ -441,22 +441,43 @@ input:-webkit-autofill:focus {
 
 /* 3D inward perspective depth for Hero floating cards */
 .hero-card-3d {
-  transform: perspective(820px) rotateY(10deg) rotateX(2deg) rotateZ(1deg);
-  transform-origin: left center;
+  transform: perspective(900px) rotateY(7deg) rotateX(1.5deg) rotateZ(0.8deg);
+  transform-origin: center center;
   -webkit-mask-image: linear-gradient(
     to right,
     black 0%,
-    black 76%,
-    rgba(0, 0, 0, 0.45) 92%,
+    black 82%,
+    rgba(0, 0, 0, 0.55) 94%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     black 0%,
-    black 76%,
-    rgba(0, 0, 0, 0.45) 92%,
+    black 82%,
+    rgba(0, 0, 0, 0.55) 94%,
     transparent 100%
   );
+}
+
+@media (min-width: 640px) {
+  .hero-card-3d {
+    transform: perspective(840px) rotateY(12deg) rotateX(2deg) rotateZ(1deg);
+    transform-origin: left center;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      black 0%,
+      black 74%,
+      rgba(0, 0, 0, 0.45) 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      black 0%,
+      black 74%,
+      rgba(0, 0, 0, 0.45) 90%,
+      transparent 100%
+    );
+  }
 }
 
 @media (min-width: 1024px) {

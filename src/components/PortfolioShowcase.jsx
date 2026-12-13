@@ -25,7 +25,7 @@ const FUTURES_ITEMS = [
     id: 'btc',
     name: 'Bitcoin',
     iconBoxClass: 'border-amber-400/30 bg-[#1B140A]',
-    icon: <BtcIcon className="h-6 w-6" />,
+    icon: <BtcIcon className="h-5 w-5 sm:h-6 sm:w-6" />,
     frameBgClass: 'bg-white',
     src: '/btc-profit.png',
     alt: 'Screenshot Profit Bitcoin BTCUSDT Open Long 20x +414.48%',
@@ -38,7 +38,7 @@ const FUTURES_ITEMS = [
       <img
         src="/xaut-logo.png"
         alt="Logo Tether Gold XAUT"
-        className="h-6 w-6 object-contain"
+        className="h-5 w-5 object-contain sm:h-6 sm:w-6"
       />
     ),
     frameBgClass: 'bg-[#07090F]',
@@ -53,7 +53,7 @@ const FUTURES_ITEMS = [
       <img
         src="/hype-logo.png"
         alt="Logo Hyperliquid HYPE"
-        className="h-6 w-6 rounded-full object-cover"
+        className="h-5 w-5 rounded-full object-cover sm:h-6 sm:w-6"
       />
     ),
     frameBgClass: 'bg-[#07090F]',
@@ -122,25 +122,25 @@ export default function PortfolioShowcase() {
       ref={sectionRef}
       id="portofolio"
       aria-label="Futures TradeWave"
-      className="relative flex w-full items-center justify-center overflow-hidden bg-[#020306] px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
+      className="relative flex w-full items-center justify-center overflow-hidden bg-[#020306] px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28"
     >
       <div className="mx-auto w-full max-w-6xl">
         {/* Section Header */}
         <div
           ref={headerRef}
-          className="mb-8 text-center lg:mb-10 lg:grid lg:grid-cols-12 lg:gap-10 lg:text-left"
+          className="mb-6 text-center sm:mb-8 lg:mb-10 lg:grid lg:grid-cols-12 lg:gap-10 lg:text-left"
         >
           <h2 className="inline-block lg:col-span-8 lg:col-start-5">
-            <span className="badge-blue-glossy inline-block rounded-2xl px-6 py-2 text-2xl font-bold tracking-[-0.02em] text-white sm:px-7 sm:py-2.5 sm:text-3xl">
+            <span className="badge-blue-glossy inline-block rounded-2xl px-5 py-1.5 text-xl font-bold tracking-[-0.02em] text-white sm:px-7 sm:py-2.5 sm:text-3xl">
               FUTURES
             </span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Asset Labels (clean unboxed rows without blue rail/dot) */}
+        <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Asset Labels (clean single-row on mobile, vertical stack on desktop) */}
           <div ref={leftRef} className="flex justify-center lg:col-span-4 lg:justify-start">
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:flex-col lg:items-start lg:gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2.5 sm:gap-x-5 lg:flex-col lg:items-start lg:gap-4">
               {FUTURES_ITEMS.map((item, idx) => {
                 const isActive = idx === activeIdx;
                 return (
@@ -148,16 +148,16 @@ export default function PortfolioShowcase() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveIdx(idx)}
-                    className={`flex items-center gap-3.5 py-1 transition-opacity duration-300 cursor-pointer ${
+                    className={`flex items-center gap-2 py-1 transition-opacity duration-300 cursor-pointer sm:gap-3.5 ${
                       isActive ? 'opacity-100' : 'opacity-40 hover:opacity-75'
                     }`}
                   >
                     <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${item.iconBoxClass}`}
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border sm:h-9 sm:w-9 sm:rounded-xl ${item.iconBoxClass}`}
                     >
                       {item.icon}
                     </div>
-                    <span className="text-base font-bold tracking-tight text-white sm:text-lg">
+                    <span className="text-xs font-bold tracking-tight text-white sm:text-base lg:text-lg">
                       {item.name}
                     </span>
                   </button>
@@ -176,7 +176,7 @@ export default function PortfolioShowcase() {
                 ref={imgRef}
                 src={activeItem.src}
                 alt={activeItem.alt}
-                className="max-h-[380px] w-auto max-w-full rounded-xl object-contain sm:max-h-[500px] lg:max-h-[540px]"
+                className="max-h-[360px] w-auto max-w-full rounded-xl object-contain sm:max-h-[500px] lg:max-h-[540px]"
               />
             </div>
           </div>

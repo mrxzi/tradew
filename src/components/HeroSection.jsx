@@ -92,8 +92,8 @@ export default function HeroSection({ onOpenAuth }) {
       gradientClass:
         'from-[#262319]/95 via-[#111216]/80 to-[#05070B]/20 border-amber-200/15',
       icon: (
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-gradient-to-br from-[#23190C] to-[#0D0A06] shadow-inner sm:h-14 sm:w-14">
-          <BtcIcon className="h-8 w-8 sm:h-9 sm:w-9" />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-gradient-to-br from-[#23190C] to-[#0D0A06] shadow-inner sm:h-14 sm:w-14">
+          <BtcIcon className="h-6 w-6 sm:h-9 sm:w-9" />
         </div>
       ),
     },
@@ -107,11 +107,11 @@ export default function HeroSection({ onOpenAuth }) {
       gradientClass:
         'from-[#2A1115]/95 via-[#140B0E]/85 to-[#05070B]/20 border-red-400/20',
       icon: (
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-red-400/25 bg-gradient-to-br from-[#230B0E] to-[#0D0708] shadow-inner sm:h-14 sm:w-14">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-400/25 bg-gradient-to-br from-[#230B0E] to-[#0D0708] shadow-inner sm:h-14 sm:w-14">
           <img
             src="/wbsa-logo.png"
             alt="Logo WBSA BSA Logistics"
-            className="h-8 w-8 rounded-full object-cover sm:h-9 sm:w-9"
+            className="h-6 w-6 rounded-full object-cover sm:h-9 sm:w-9"
           />
         </div>
       ),
@@ -127,11 +127,11 @@ export default function HeroSection({ onOpenAuth }) {
       gradientClass:
         'from-[#261D13]/95 via-[#14100B]/85 to-[#05070B]/20 border-amber-300/20',
       icon: (
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-300/25 bg-gradient-to-br from-[#231A10] to-[#0D0A07] shadow-inner sm:h-14 sm:w-14">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-300/25 bg-gradient-to-br from-[#231A10] to-[#0D0A07] shadow-inner sm:h-14 sm:w-14">
           <img
             src="/anda-logo.png"
             alt="Logo ANDA Andalan Artha Primanusa Tbk"
-            className="h-8 w-8 rounded-full object-cover sm:h-9 sm:w-9"
+            className="h-6 w-6 rounded-full object-cover sm:h-9 sm:w-9"
           />
         </div>
       ),
@@ -141,7 +141,7 @@ export default function HeroSection({ onOpenAuth }) {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-dvh items-center overflow-hidden bg-[#020306] pt-24 pb-14 sm:pt-32 sm:pb-20"
+      className="relative flex min-h-dvh items-center overflow-hidden bg-[#020306] pt-22 pb-12 sm:pt-32 sm:pb-20"
     >
       {/* Volumetric Blue Backdrop scoped strictly to Home / Hero */}
       <AmbientBackdrop />
@@ -149,9 +149,9 @@ export default function HeroSection({ onOpenAuth }) {
 
       {/* 2-Column Split Hero: Left Cards + Right Headline & CTA */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid w-full grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-10">
+        <div className="grid w-full grid-cols-1 items-center gap-7 sm:gap-9 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: 3D Inward-Receding & Right-Faded Alpha Cards */}
-          <div className="relative order-2 flex flex-col items-center gap-4 sm:gap-5 lg:order-1 lg:col-span-6 lg:items-start">
+          <div className="relative order-2 flex flex-col items-center gap-3 sm:gap-5 lg:order-1 lg:col-span-6 lg:items-start">
             {/* Soft blue atmospheric depth behind receding right edge */}
             <div
               aria-hidden="true"
@@ -176,36 +176,36 @@ export default function HeroSection({ onOpenAuth }) {
                   }}
                 >
                   <div
-                    className={`hero-card-3d relative flex w-full items-center overflow-hidden rounded-2xl border bg-gradient-to-r px-4 py-3.5 pr-10 shadow-[0_18px_40px_rgba(0,0,0,0.65)] transition-transform duration-300 sm:px-5 sm:py-4 sm:pr-14 ${card.gradientClass}`}
+                    className={`hero-card-3d relative flex w-full items-center overflow-hidden rounded-2xl border bg-gradient-to-r px-3 py-2.5 pr-4 shadow-[0_18px_40px_rgba(0,0,0,0.65)] transition-transform duration-300 sm:px-5 sm:py-4 sm:pr-14 ${card.gradientClass}`}
                   >
                     {card.icon}
 
-                    <div className="ml-3.5 min-w-[92px] max-w-[126px] sm:ml-4 sm:min-w-[112px] sm:max-w-[148px]">
-                      <p className="text-base font-bold tracking-tight text-white sm:text-lg">
+                    <div className="ml-2.5 min-w-[70px] max-w-[96px] sm:ml-4 sm:min-w-[112px] sm:max-w-[148px]">
+                      <p className="text-sm font-bold tracking-tight text-white sm:text-lg">
                         {card.symbol}
                       </p>
-                      <p className="truncate text-xs text-slate-400 sm:text-[13px]">
+                      <p className="truncate text-[10.5px] text-slate-400 sm:text-[13px]">
                         {card.sub}
                       </p>
                     </div>
 
-                    <div className="mx-3.5 h-10 w-px shrink-0 bg-white/12 sm:mx-4" />
+                    <div className="mx-2.5 h-8 w-px shrink-0 bg-white/12 sm:mx-4 sm:h-10" />
 
-                    <div className="relative z-10 pr-2 sm:pr-4">
+                    <div className="relative z-10 min-w-0 pr-1 sm:pr-4">
                       <p
-                        className={`font-mono text-base font-extrabold tracking-tight tabular-nums sm:text-lg ${
+                        className={`font-mono text-sm font-extrabold tracking-tight tabular-nums sm:text-lg ${
                           card.isPending ? 'text-amber-300' : 'text-[#00FF66]'
                         }`}
                       >
                         {card.roi}
                       </p>
                       {card.isPending ? (
-                        <p className="mt-0.5 text-xs text-slate-300 sm:text-[13px]">
+                        <p className="mt-0.5 whitespace-nowrap text-[10.5px] text-slate-300 sm:text-[13px]">
                           <span className="font-bold text-white">{card.pendingLabel}</span>{' '}
                           <span className="text-slate-400">{card.pendingSub}</span>
                         </p>
                       ) : (
-                        <p className="mt-0.5 text-xs text-slate-300 tabular-nums sm:text-[13px]">
+                        <p className="mt-0.5 whitespace-nowrap text-[10.5px] text-slate-300 tabular-nums sm:text-[13px]">
                           <span className="font-bold text-white">Entry</span>{' '}
                           <span className="text-slate-400">in {card.entry} &gt;</span>{' '}
                           <span className="font-bold text-white">{card.target}</span>
