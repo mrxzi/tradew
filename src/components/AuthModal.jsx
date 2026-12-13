@@ -88,7 +88,7 @@ export default function AuthModal({ mode, onClose }) {
                 className="inline-flex items-center gap-2 transition-opacity hover:opacity-80 cursor-pointer"
                 title="Kembali ke beranda"
               >
-                <BrandLogo className="h-6 w-6" />
+                <BrandLogo className="h-5 w-auto" />
                 <span className="text-lg font-extrabold tracking-tight text-white">
                   {BRAND_NAME}
                 </span>

@@ -88,12 +88,12 @@ export default function HeroSection({ onOpenAuth }) {
       roi: formatRoi(BTC_ENTRY_USD, btcPrice, 20),
       entry: '$42K',
       target: formatLiveUsd(btcPrice),
-      offsetClass: 'sm:ml-0',
+      offsetClass: 'lg:ml-3',
       gradientClass:
         'from-[#262319]/95 via-[#111216]/80 to-[#05070B]/20 border-amber-200/15',
       icon: (
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-gradient-to-br from-[#23190C] to-[#0D0A06] shadow-inner">
-          <BtcIcon className="h-7 w-7" />
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-400/25 bg-gradient-to-br from-[#23190C] to-[#0D0A06] shadow-inner sm:h-14 sm:w-14">
+          <BtcIcon className="h-8 w-8 sm:h-9 sm:w-9" />
         </div>
       ),
     },
@@ -103,15 +103,15 @@ export default function HeroSection({ onOpenAuth }) {
       roi: '+855.36%',
       entry: 'Rp148',
       target: 'Rp1,605',
-      offsetClass: 'lg:ml-4',
+      offsetClass: 'lg:ml-0',
       gradientClass:
         'from-[#2A1115]/95 via-[#140B0E]/85 to-[#05070B]/20 border-red-400/20',
       icon: (
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-400/25 bg-gradient-to-br from-[#230B0E] to-[#0D0708] shadow-inner">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-red-400/25 bg-gradient-to-br from-[#230B0E] to-[#0D0708] shadow-inner sm:h-14 sm:w-14">
           <img
             src="/wbsa-logo.png"
             alt="Logo WBSA BSA Logistics"
-            className="h-7 w-7 rounded-full object-cover"
+            className="h-8 w-8 rounded-full object-cover sm:h-9 sm:w-9"
           />
         </div>
       ),
@@ -123,15 +123,15 @@ export default function HeroSection({ onOpenAuth }) {
       isPending: true,
       pendingLabel: 'Launch',
       pendingSub: 'Senin Ini',
-      offsetClass: 'lg:ml-8',
+      offsetClass: 'lg:ml-6',
       gradientClass:
         'from-[#261D13]/95 via-[#14100B]/85 to-[#05070B]/20 border-amber-300/20',
       icon: (
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-300/25 bg-gradient-to-br from-[#231A10] to-[#0D0A07] shadow-inner">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-300/25 bg-gradient-to-br from-[#231A10] to-[#0D0A07] shadow-inner sm:h-14 sm:w-14">
           <img
             src="/anda-logo.png"
             alt="Logo ANDA Andalan Artha Primanusa Tbk"
-            className="h-7 w-7 rounded-full object-cover"
+            className="h-8 w-8 rounded-full object-cover sm:h-9 sm:w-9"
           />
         </div>
       ),
@@ -148,20 +148,27 @@ export default function HeroSection({ onOpenAuth }) {
       <div className="bg-hero-spotlight pointer-events-none absolute inset-0 z-0" />
 
       {/* 2-Column Split Hero: Left Cards + Right Headline & CTA */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid w-full grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: 3D Tilted & Right-Faded Alpha Call Cards */}
-          <div
-            className="order-2 flex flex-col items-center gap-3 sm:gap-4 lg:order-1 lg:col-span-5 lg:items-start"
-            style={{ perspective: '1000px' }}
-          >
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid w-full grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: 3D Inward-Receding & Right-Faded Alpha Cards */}
+          <div className="relative order-2 flex flex-col items-center gap-4 sm:gap-5 lg:order-1 lg:col-span-6 lg:items-start">
+            {/* Soft blue atmospheric depth behind receding right edge */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-4 top-1/2 hidden h-[380px] w-[280px] -translate-y-1/2 lg:block"
+              style={{
+                background:
+                  'radial-gradient(ellipse 65% 60% at 60% 50%, rgba(37, 99, 235, 0.28) 0%, rgba(29, 78, 216, 0.08) 50%, transparent 80%)',
+              }}
+            />
+
             {alphaCards.map((card, idx) => (
               <div
                 key={card.symbol}
                 ref={(el) => {
                   cardsRef.current[idx] = el;
                 }}
-                className={`w-full max-w-[385px] ${card.offsetClass}`}
+                className={`relative z-10 w-full max-w-[480px] sm:max-w-[540px] ${card.offsetClass}`}
               >
                 <div
                   ref={(el) => {
@@ -169,43 +176,36 @@ export default function HeroSection({ onOpenAuth }) {
                   }}
                 >
                   <div
-                    style={{
-                      transform: 'rotateY(7deg) rotateZ(1.4deg)',
-                      WebkitMaskImage:
-                        'linear-gradient(to right, black 0%, black 84%, transparent 100%)',
-                      maskImage:
-                        'linear-gradient(to right, black 0%, black 84%, transparent 100%)',
-                    }}
-                    className={`relative flex w-full items-center overflow-hidden rounded-xl border bg-gradient-to-r px-3 py-2.5 shadow-[0_14px_35px_rgba(0,0,0,0.55)] transition-transform duration-300 lg:hover:scale-[1.02] sm:px-3.5 ${card.gradientClass}`}
+                    className={`hero-card-3d relative flex w-full items-center overflow-hidden rounded-2xl border bg-gradient-to-r px-4 py-3.5 pr-10 shadow-[0_18px_40px_rgba(0,0,0,0.65)] transition-transform duration-300 sm:px-5 sm:py-4 sm:pr-14 ${card.gradientClass}`}
                   >
                     {card.icon}
 
-                    <div className="ml-2.5 min-w-[78px] max-w-[104px] sm:ml-3 sm:min-w-[90px] sm:max-w-[120px]">
-                      <p className="text-xs font-bold tracking-tight text-white sm:text-sm">
+                    <div className="ml-3.5 min-w-[92px] max-w-[126px] sm:ml-4 sm:min-w-[112px] sm:max-w-[148px]">
+                      <p className="text-base font-bold tracking-tight text-white sm:text-lg">
                         {card.symbol}
                       </p>
-                      <p className="truncate text-[10px] text-slate-400 sm:text-[11px]">
+                      <p className="truncate text-xs text-slate-400 sm:text-[13px]">
                         {card.sub}
                       </p>
                     </div>
 
-                    <div className="mx-2.5 h-8 w-px shrink-0 bg-white/12 sm:mx-3" />
+                    <div className="mx-3.5 h-10 w-px shrink-0 bg-white/12 sm:mx-4" />
 
-                    <div className="relative z-10 pr-2 sm:pr-6">
+                    <div className="relative z-10 pr-2 sm:pr-4">
                       <p
-                        className={`font-mono text-xs font-extrabold tracking-tight tabular-nums sm:text-sm ${
+                        className={`font-mono text-base font-extrabold tracking-tight tabular-nums sm:text-lg ${
                           card.isPending ? 'text-amber-300' : 'text-[#00FF66]'
                         }`}
                       >
                         {card.roi}
                       </p>
                       {card.isPending ? (
-                        <p className="mt-0.5 text-[10px] text-slate-300 sm:text-[11px]">
+                        <p className="mt-0.5 text-xs text-slate-300 sm:text-[13px]">
                           <span className="font-bold text-white">{card.pendingLabel}</span>{' '}
                           <span className="text-slate-400">{card.pendingSub}</span>
                         </p>
                       ) : (
-                        <p className="mt-0.5 text-[10px] text-slate-300 tabular-nums sm:text-[11px]">
+                        <p className="mt-0.5 text-xs text-slate-300 tabular-nums sm:text-[13px]">
                           <span className="font-bold text-white">Entry</span>{' '}
                           <span className="text-slate-400">in {card.entry} &gt;</span>{' '}
                           <span className="font-bold text-white">{card.target}</span>
@@ -219,17 +219,17 @@ export default function HeroSection({ onOpenAuth }) {
           </div>
 
           {/* Right Column: Headline, Subheadline & CTAs */}
-          <div className="order-1 text-center lg:order-2 lg:col-span-7 lg:text-left">
+          <div className="order-1 text-center lg:order-2 lg:col-span-6 lg:text-left">
             <h1 className="font-bold tracking-[-0.02em] text-white">
               <span
                 ref={headlineRef}
-                className="block text-[1.35rem] leading-[1.2] sm:text-4xl lg:text-[2.35rem] xl:text-[2.95rem]"
+                className="block text-[1.35rem] leading-[1.2] sm:text-4xl lg:text-[2.05rem] xl:text-[2.7rem]"
               >
                 Strategi Profit Jutaan Dari
               </span>
               <span
                 ref={badgeRef}
-                className="badge-blue-glossy mt-2 inline-block rounded-xl px-4 py-1 text-[1.3rem] leading-[1.2] font-bold tracking-[-0.02em] text-white sm:mt-2.5 sm:rounded-2xl sm:px-5 sm:py-1.5 sm:text-4xl lg:text-[2.25rem] xl:text-[2.85rem]"
+                className="badge-blue-glossy mt-2 inline-block rounded-xl px-4 py-1 text-[1.3rem] leading-[1.2] font-bold tracking-[-0.02em] text-white sm:mt-2.5 sm:rounded-2xl sm:px-5 sm:py-1.5 sm:text-4xl lg:text-[1.95rem] xl:text-[2.6rem]"
               >
                 Investasi dan Trading
               </span>
@@ -239,8 +239,8 @@ export default function HeroSection({ onOpenAuth }) {
               ref={subRef}
               className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300/90 sm:mt-5 sm:text-base lg:mx-0"
             >
-              Akses riset, edukasi, trade setup, dan komunitas yang membantu kamu membaca market
-              dan menyusun keputusan sendiri.
+              Belajar membaca arah market saham dan crypto secara bertahap bersama komunitas—saling
+              bertukar riset, sudut pandang, dan strategi yang terukur.
             </p>
 
             <div

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { BRAND_LOGO_PATHS } from './Navbar';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -39,7 +40,7 @@ export default function BrandScrollShowcase() {
       gsap.set(svgWrapRef.current, { scale: 0.93 });
       gsap.set(gridRef.current, { opacity: 0 });
       gsap.set(glowRef.current, { opacity: 0.14, scale: 0.9 });
-      gsap.set(logoPaths, { strokeDashoffset: 1, opacity: 0 });
+      gsap.set(logoPaths, { strokeDashoffset: 1, opacity: 0, fillOpacity: 0 });
       gsap.set(letterPaths, { strokeDashoffset: 1, strokeOpacity: 0, fillOpacity: 0 });
 
       const tl = gsap.timeline({
@@ -64,17 +65,27 @@ export default function BrandScrollShowcase() {
       // Step 1: Blueprint construction grid fades in
       tl.to(gridRef.current, { opacity: 1, duration: 0.85, ease: 'power2.out' }, 0);
 
-      // Step 2: 3 slanted logo lines draw smoothly without static start dots
+      // Step 2: Wave-W logo outlines draw smoothly then fill white
       tl.set(logoPaths, { opacity: 1 }, 0.28);
       tl.to(
         logoPaths,
         {
           strokeDashoffset: 0,
-          duration: 1.25,
-          stagger: 0.2,
+          duration: 1.2,
+          stagger: 0.18,
           ease: 'power2.inOut',
         },
         0.28
+      );
+      tl.to(
+        logoPaths,
+        {
+          fillOpacity: 1,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: 'power2.out',
+        },
+        1.45
       );
 
       // Step 3: T -> W -> V wireframe outline draws stroke-by-stroke
@@ -191,13 +202,9 @@ export default function BrandScrollShowcase() {
             />
           </g>
 
-          {/* 3 Simple Slanted Lines Emblem centered to the left of TWV */}
-          <g transform="translate(230, 68) scale(3.45)">
-            {[
-              'M6 25L15 9',
-              'M13.5 27L23.5 7',
-              'M21 27L30 11',
-            ].map((d, idx) => (
+          {/* Rounded Pill-W + Dot Emblem centered to the left of TWV */}
+          <g transform="translate(216, 78) scale(1.22)">
+            {BRAND_LOGO_PATHS.map((d, idx) => (
               <path
                 key={d}
                 ref={(el) => {
@@ -205,11 +212,13 @@ export default function BrandScrollShowcase() {
                 }}
                 d={d}
                 pathLength="1"
-                stroke="#FFFFFF"
-                strokeWidth="4.2"
-                strokeLinecap="round"
+                stroke="rgba(255, 255, 255, 0.94)"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
                 strokeDasharray="1 2"
                 strokeDashoffset="1"
+                fill="#FFFFFF"
+                fillOpacity="0"
               />
             ))}
           </g>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -20,11 +20,56 @@ export function BtcIcon({ className = 'h-6 w-6' }) {
   );
 }
 
+const FUTURES_ITEMS = [
+  {
+    id: 'btc',
+    name: 'Bitcoin',
+    iconBoxClass: 'border-amber-400/30 bg-[#1B140A]',
+    icon: <BtcIcon className="h-6 w-6" />,
+    frameBgClass: 'bg-white',
+    src: '/btc-profit.png',
+    alt: 'Screenshot Profit Bitcoin BTCUSDT Open Long 20x +414.48%',
+  },
+  {
+    id: 'xaut-pnl',
+    name: 'XAUT (Gold)',
+    iconBoxClass: 'border-yellow-400/30 bg-[#1A1407]',
+    icon: (
+      <img
+        src="/xaut-logo.png"
+        alt="Logo Tether Gold XAUT"
+        className="h-6 w-6 object-contain"
+      />
+    ),
+    frameBgClass: 'bg-[#07090F]',
+    src: '/xaut-pnl.jpg',
+    alt: 'Screenshot Profit BingX XAUT(GOLD)USDT Perpetual Short 20X +138.33%',
+  },
+  {
+    id: 'hype',
+    name: 'HYPE',
+    iconBoxClass: 'border-emerald-400/30 bg-[#081917]',
+    icon: (
+      <img
+        src="/hype-logo.png"
+        alt="Logo Hyperliquid HYPE"
+        className="h-6 w-6 rounded-full object-cover"
+      />
+    ),
+    frameBgClass: 'bg-[#07090F]',
+    src: '/hype-pnl.png',
+    alt: 'Screenshot Profit BingX HYPEUSDT Long 40X +195.15%',
+  },
+];
+
 export default function PortfolioShowcase() {
+  const [activeIdx, setActiveIdx] = useState(0);
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
   const leftRef = useRef(null);
   const frameRef = useRef(null);
+  const imgRef = useRef(null);
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -58,16 +103,33 @@ export default function PortfolioShowcase() {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    if (!isFirstRender.current && imgRef.current) {
+      gsap.fromTo(
+        imgRef.current,
+        { opacity: 0, y: 8, scale: 0.985 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'expo.out', clearProps: 'transform' }
+      );
+    }
+
+    isFirstRender.current = false;
+  }, [activeIdx]);
+
+  const activeItem = FUTURES_ITEMS[activeIdx];
+
   return (
     <section
       ref={sectionRef}
       id="portofolio"
-      aria-label="Showcase Bitcoin TradeWave"
+      aria-label="Futures TradeWave"
       className="relative flex w-full items-center justify-center overflow-hidden bg-[#020306] px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
     >
       <div className="mx-auto w-full max-w-6xl">
         {/* Section Header */}
-        <div ref={headerRef} className="mb-8 text-center lg:mb-10 lg:grid lg:grid-cols-12 lg:gap-10 lg:text-left">
+        <div
+          ref={headerRef}
+          className="mb-8 text-center lg:mb-10 lg:grid lg:grid-cols-12 lg:gap-10 lg:text-left"
+        >
           <h2 className="inline-block lg:col-span-8 lg:col-start-5">
             <span className="badge-blue-glossy inline-block rounded-2xl px-6 py-2 text-2xl font-bold tracking-[-0.02em] text-white sm:px-7 sm:py-2.5 sm:text-3xl">
               FUTURES
@@ -76,34 +138,46 @@ export default function PortfolioShowcase() {
         </div>
 
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Asset Label */}
+          {/* Left Asset Labels (clean unboxed rows without blue rail/dot) */}
           <div ref={leftRef} className="flex justify-center lg:col-span-4 lg:justify-start">
-            <div className="relative flex items-center gap-3.5 pl-0 lg:pl-8">
-              <div className="absolute bottom-0 left-2 top-0 hidden w-px bg-gradient-to-b from-transparent via-[#3B82F6] to-transparent lg:block" />
-              <div className="absolute left-2 top-1/2 hidden h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3B82F6] shadow-[0_0_16px_#3B82F6] lg:block" />
-
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-400/30 bg-[#1B140A]">
-                <BtcIcon className="h-6 w-6" />
-              </div>
-              <span className="text-lg font-bold tracking-tight text-white">
-                Bitcoin
-              </span>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:flex-col lg:items-start lg:gap-4">
+              {FUTURES_ITEMS.map((item, idx) => {
+                const isActive = idx === activeIdx;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    className={`flex items-center gap-3.5 py-1 transition-opacity duration-300 cursor-pointer ${
+                      isActive ? 'opacity-100' : 'opacity-40 hover:opacity-75'
+                    }`}
+                  >
+                    <div
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${item.iconBoxClass}`}
+                    >
+                      {item.icon}
+                    </div>
+                    <span className="text-base font-bold tracking-tight text-white sm:text-lg">
+                      {item.name}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Right: Clean Bitcoin Profit Screenshot Frame */}
-          <div className="relative lg:col-span-8">
+          {/* Right: Clean Single Screenshot Frame (no blue border or glow) */}
+          <div className="relative flex justify-center lg:col-span-8 lg:justify-start">
             <div
               ref={frameRef}
-              className="relative rounded-2xl bg-gradient-to-b from-[#2563EB]/75 via-[#1D4ED8]/25 to-transparent p-[1px] shadow-[0_-18px_70px_rgba(37,99,235,0.22)] will-change-transform"
+              className={`w-fit max-w-full overflow-hidden rounded-2xl border border-white/10 p-2 transition-colors duration-300 will-change-transform sm:p-3 ${activeItem.frameBgClass}`}
             >
-              <div className="overflow-hidden rounded-2xl bg-white p-2 sm:p-4">
-                <img
-                  src="/btc-profit.png"
-                  alt="Screenshot Profit Bitcoin BTCUSDT Open Long 20x +414.48%"
-                  className="max-h-[300px] w-full rounded-xl object-contain sm:max-h-[400px]"
-                />
-              </div>
+              <img
+                ref={imgRef}
+                src={activeItem.src}
+                alt={activeItem.alt}
+                className="max-h-[380px] w-auto max-w-full rounded-xl object-contain sm:max-h-[500px] lg:max-h-[540px]"
+              />
             </div>
           </div>
         </div>

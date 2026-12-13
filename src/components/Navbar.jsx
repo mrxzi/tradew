@@ -1,27 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { BRAND_NAME } from '../data/landingData';
 
-export function BrandLogo({ className = 'w-7 h-7' }) {
+export const BRAND_LOGO_PATHS = [
+  'M16.56 26.6A10.5 10.5 0 0 1 35.44 17.4L55.6 58.74A10.5 10.5 0 0 1 36.73 67.95Z',
+  'M48.56 26.6A10.5 10.5 0 0 1 67.44 17.4L87.6 58.74A10.5 10.5 0 0 1 68.73 67.95Z',
+  'M76.5 22A10.5 10.5 0 1 0 97.5 22A10.5 10.5 0 1 0 76.5 22Z',
+];
+
+export function BrandLogo({ className = 'h-7 w-auto' }) {
   return (
-    <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M6 25L15 9"
-        stroke="#FFFFFF"
-        strokeWidth="4.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M13.5 27L23.5 7"
-        stroke="#FFFFFF"
-        strokeWidth="4.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M21 27L30 11"
-        stroke="#FFFFFF"
-        strokeWidth="4.2"
-        strokeLinecap="round"
-      />
+    <svg viewBox="9.5 6 94 73" fill="none" className={className} aria-hidden="true">
+      {BRAND_LOGO_PATHS.map((d) => (
+        <path key={d} d={d} fill="#FFFFFF" />
+      ))}
     </svg>
   );
 }
@@ -67,7 +58,7 @@ export default function Navbar({ onOpenAuth }) {
             scrolled ? 'scale-[0.985]' : 'scale-100'
           }`}
         >
-          <BrandLogo className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
+          <BrandLogo className="h-6 w-auto shrink-0 sm:h-7" />
           <span className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
             {BRAND_NAME}
           </span>
