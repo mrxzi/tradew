@@ -152,16 +152,6 @@ export default function HeroSection({ onOpenAuth }) {
         <div className="grid w-full grid-cols-1 items-center gap-7 sm:gap-9 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: 3D Inward-Receding & Right-Faded Alpha Cards */}
           <div className="relative order-2 flex flex-col items-center gap-3 sm:gap-5 lg:order-1 lg:col-span-6 lg:items-start">
-            {/* Soft blue atmospheric depth behind receding right edge */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-4 top-1/2 hidden h-[380px] w-[280px] -translate-y-1/2 lg:block"
-              style={{
-                background:
-                  'radial-gradient(ellipse 65% 60% at 60% 50%, rgba(37, 99, 235, 0.28) 0%, rgba(29, 78, 216, 0.08) 50%, transparent 80%)',
-              }}
-            />
-
             {alphaCards.map((card, idx) => (
               <div
                 key={card.symbol}
@@ -193,9 +183,8 @@ export default function HeroSection({ onOpenAuth }) {
 
                     <div className="relative z-10 min-w-0 pr-1 sm:pr-4">
                       <p
-                        className={`font-mono text-sm font-extrabold tracking-tight tabular-nums sm:text-lg ${
-                          card.isPending ? 'text-amber-300' : 'text-[#00FF66]'
-                        }`}
+                        className={`font-mono text-sm font-extrabold tracking-tight tabular-nums sm:text-lg ${card.isPending ? 'text-amber-300' : 'text-[#00FF66]'
+                          }`}
                       >
                         {card.roi}
                       </p>
@@ -225,7 +214,7 @@ export default function HeroSection({ onOpenAuth }) {
                 ref={headlineRef}
                 className="block text-[1.35rem] leading-[1.2] sm:text-4xl lg:text-[2.05rem] xl:text-[2.7rem]"
               >
-                Strategi Profit Jutaan Dari
+                Mulai Pahami Cara Kerja
               </span>
               <span
                 ref={badgeRef}

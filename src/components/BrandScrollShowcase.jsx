@@ -127,7 +127,7 @@ export default function BrandScrollShowcase() {
   return (
     <section
       ref={sectionRef}
-      aria-label="TWV TradeWave Brand Scroll Reveal"
+      aria-label="TWV tradewaves Brand Scroll Reveal"
       className="relative flex h-dvh w-full items-center justify-center overflow-hidden bg-[#020306] px-3 sm:px-4"
     >
       {/* Smooth radial glow without heavy CSS blur filter */}

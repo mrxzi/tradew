@@ -1,5 +1,5 @@
 export const BRAND_NAME = 'TWV';
-export const BRAND_FULL_NAME = 'TradeWave';
+export const BRAND_FULL_NAME = 'tradewaves';
 
 export const TICKER_CASES = [
   {
@@ -445,7 +445,7 @@ export const PRICING_DATA = {
 
 export const FAQ_ITEMS = [
   {
-    q: 'Apa fokus utama di komunitas TradeWave (TWV)?',
+    q: 'Apa fokus utama di komunitas tradewaves (TWV)?',
     a: 'Di sini kita sama-sama belajar memahami cara kerja market saham dan crypto secara sehat. Fokus utama kami murni pada edukasi, berbagi sudut pandang riset, dan membangun pola pikir yang lebih tenang saat menghadapi market.',
   },
   {

@@ -30,14 +30,14 @@ export default function PricingFaqFooter() {
             <div className="mt-4 flex items-center gap-4 text-white">
               <a
                 href="#"
-                aria-label="Instagram TradeWave"
+                aria-label="Instagram tradewaves"
                 className="text-slate-200 transition-colors hover:text-white"
               >
                 <Instagram className="h-5 w-5" />
               </a>
               <a
                 href="#"
-                aria-label="Discord TradeWave"
+                aria-label="Discord tradewaves"
                 className="text-slate-200 transition-colors hover:text-white"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
@@ -52,11 +52,11 @@ export default function PricingFaqFooter() {
             <h3 className="text-xs font-semibold text-white">Contact</h3>
             <div className="mt-4 text-xs text-slate-200">
               <a
-                href="mailto:tradewave.official@gmail.com"
+                href="mailto:tradewaves.official@gmail.com"
                 className="flex items-center gap-2.5 transition-colors hover:text-white"
               >
                 <Mail className="h-4 w-4 shrink-0 text-slate-300" />
-                <span className="break-all">tradewave.official@gmail.com</span>
+                <span className="break-all">tradewaves.official@gmail.com</span>
               </a>
             </div>
           </div>

@@ -121,7 +121,7 @@ export default function PortfolioShowcase() {
     <section
       ref={sectionRef}
       id="portofolio"
-      aria-label="Futures TradeWave"
+      aria-label="Futures tradewaves"
       className="relative flex w-full items-center justify-center overflow-hidden bg-[#020306] px-4 py-14 sm:px-6 sm:py-24 lg:px-8 lg:py-28"
     >
       <div className="mx-auto w-full max-w-6xl">
@@ -148,9 +148,8 @@ export default function PortfolioShowcase() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveIdx(idx)}
-                    className={`flex items-center gap-2 py-1 transition-opacity duration-300 cursor-pointer sm:gap-3.5 ${
-                      isActive ? 'opacity-100' : 'opacity-40 hover:opacity-75'
-                    }`}
+                    className={`flex items-center gap-2 py-1 transition-opacity duration-300 cursor-pointer sm:gap-3.5 ${isActive ? 'opacity-100' : 'opacity-40 hover:opacity-75'
+                      }`}
                   >
                     <div
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border sm:h-9 sm:w-9 sm:rounded-xl ${item.iconBoxClass}`}
