@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="blueBase" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B91FF"/>
+      <stop offset="54%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#173DA8"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 184) rotate(90) scale(737)">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#60A5FA" stop-opacity="0.15"/>
+      <stop offset="72%" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="logoShadow" x="190" y="250" width="644" height="540" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="19" flood-color="#0A1642" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#blueBase)"/>
+  <rect width="1024" height="1024" fill="url(#topGlow)"/>
+  <g transform="translate(232, 294.5) scale(5.9574)" filter="url(#logoShadow)">
+    <g transform="translate(-9.5, -6)">
+      <path d="M16.56 26.6A10.5 10.5 0 0 1 35.44 17.4L55.6 58.74A10.5 10.5 0 0 1 36.73 67.95Z" fill="#FFFFFF"/>
+      <path d="M48.56 26.6A10.5 10.5 0 0 1 67.44 17.4L87.6 58.74A10.5 10.5 0 0 1 68.73 67.95Z" fill="#FFFFFF"/>
+      <path d="M76.5 22A10.5 10.5 0 1 0 97.5 22A10.5 10.5 0 1 0 76.5 22Z" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

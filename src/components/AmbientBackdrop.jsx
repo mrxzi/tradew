@@ -6,40 +6,32 @@ export default function AmbientBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#020306]"
     >
-      {/* Pure multi-stop radial gradients (zero GPU filter:blur overhead on mobile) */}
+      {/* Unified full-bleed multi-stop radial gradients (zero box edges or hard lines) */}
       <div
-        className="animate-aurora-drift absolute -left-[18%] -top-[22%] h-[95%] w-[95%] opacity-90"
+        className="animate-aurora-drift absolute -inset-[20%] opacity-90"
         style={{
-          background:
-            'radial-gradient(ellipse 55% 48% at 45% 38%, rgba(37, 99, 235, 0.34) 0%, rgba(29, 78, 216, 0.14) 38%, rgba(15, 35, 95, 0.04) 62%, rgba(2, 3, 6, 0) 80%)',
-        }}
-      />
-      <div
-        className="absolute left-[10%] -top-[12%] h-[85%] w-[75%] opacity-75"
-        style={{
-          background:
-            'radial-gradient(ellipse 48% 52% at 52% 32%, rgba(59, 130, 246, 0.18) 0%, rgba(30, 64, 175, 0.07) 48%, rgba(2, 3, 6, 0) 78%)',
-        }}
-      />
-      <div
-        className="absolute bottom-0 right-0 h-[65%] w-[70%] opacity-60"
-        style={{
-          background:
-            'radial-gradient(circle at 70% 55%, rgba(29, 78, 216, 0.16) 0%, rgba(2, 3, 6, 0) 70%)',
+          background: [
+            'radial-gradient(ellipse 52% 46% at 32% 28%, rgba(37, 99, 235, 0.28) 0%, rgba(29, 78, 216, 0.14) 30%, rgba(17, 45, 118, 0.05) 55%, rgba(2, 3, 6, 0) 82%)',
+            'radial-gradient(ellipse 46% 42% at 68% 24%, rgba(59, 130, 246, 0.15) 0%, rgba(30, 64, 175, 0.06) 40%, rgba(2, 3, 6, 0) 78%)',
+          ].join(', '),
         }}
       />
 
-      {/* Subtle architectural chart grid fading cleanly before section edges */}
+      {/* Smooth static lower-right ambient fill across full viewport */}
       <div
-        className="absolute inset-0 opacity-30"
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 55% at 62% 58%, rgba(29, 78, 216, 0.11) 0%, rgba(15, 38, 102, 0.04) 42%, rgba(2, 3, 6, 0) 78%)',
+        }}
+      />
+
+      {/* Ultra-fine dither grain prevents dark-blue-to-black gradient banding on displays */}
+      <div
+        className="absolute inset-0 opacity-[0.028] mix-blend-screen"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-          maskImage:
-            'radial-gradient(ellipse 78% 65% at 58% 45%, black 15%, transparent 78%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 78% 65% at 58% 45%, black 15%, transparent 78%)',
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
         }}
       />
     </div>

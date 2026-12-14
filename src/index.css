@@ -34,8 +34,13 @@
 
 /* Deep Royal Blue to Obsidian Hero Lighting */
 .bg-hero-spotlight {
-  background:
-    radial-gradient(ellipse 72% 52% at 50% -4%, rgba(37, 99, 235, 0.32) 0%, rgba(29, 78, 216, 0.14) 38%, transparent 76%);
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 0%,
+    rgba(37, 99, 235, 0.24) 0%,
+    rgba(29, 78, 216, 0.11) 32%,
+    rgba(15, 38, 102, 0.035) 58%,
+    rgba(2, 3, 6, 0) 85%
+  );
 }
 
 /* Dual Soft Beam Spotlight for Benefit Section */
@@ -190,11 +195,11 @@
 
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(-16deg);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 
   50% {
-    transform: translate3d(2%, 2.5%, 0) scale(1.04) rotate(-14deg);
+    transform: translate3d(2%, 2.5%, 0) scale(1.04);
   }
 }
 
@@ -441,20 +446,20 @@ input:-webkit-autofill:focus {
 
 /* 3D inward perspective depth for Hero floating cards */
 .hero-card-3d {
-  transform: perspective(900px) rotateY(7deg) rotateX(1.5deg) rotateZ(0.8deg);
+  transform: perspective(950px) rotateY(5deg) rotateX(1deg) rotateZ(0.6deg);
   transform-origin: center center;
   -webkit-mask-image: linear-gradient(
     to right,
     black 0%,
-    black 82%,
-    rgba(0, 0, 0, 0.55) 94%,
+    black 90%,
+    rgba(0, 0, 0, 0.72) 97%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     black 0%,
-    black 82%,
-    rgba(0, 0, 0, 0.55) 94%,
+    black 90%,
+    rgba(0, 0, 0, 0.72) 97%,
     transparent 100%
   );
 }

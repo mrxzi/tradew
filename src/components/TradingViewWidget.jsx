@@ -5,30 +5,39 @@ function TradingViewWidget() {
 
   useEffect(() => {
     const el = container.current;
-    if (!el) return;
+    if (!el) return undefined;
 
-    // Prevent duplicate widgets under React 18 StrictMode double-mount
-    const widgetSlot = el.querySelector('.tradingview-widget-container__widget');
-    if (widgetSlot) widgetSlot.innerHTML = '';
-    const existingScript = el.querySelector('script');
-    if (existingScript) existingScript.remove();
+    let cancelled = false;
 
-    const script = document.createElement('script');
-    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js';
-    script.type = 'text/javascript';
-    script.async = true;
-    script.innerHTML = JSON.stringify({
-      symbol: 'BINANCE:BTCUSDT',
-      colorTheme: 'dark',
-      isTransparent: false,
-      locale: 'en',
-      width: '550',
-    });
-    el.appendChild(script);
+    // Defer injection by one tick so React 18 StrictMode's immediate unmount
+    // cancels cleanly without leaving an orphaned in-flight TradingView script
+    // whose document.currentScript.parentNode becomes null.
+    const timerId = setTimeout(() => {
+      if (cancelled || !el.isConnected) return;
+
+      const widgetSlot = el.querySelector('.tradingview-widget-container__widget');
+      if (widgetSlot) widgetSlot.innerHTML = '';
+
+      const oldScript = el.querySelector('script');
+      if (oldScript) oldScript.remove();
+
+      const script = document.createElement('script');
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js';
+      script.type = 'text/javascript';
+      script.async = true;
+      script.text = JSON.stringify({
+        symbol: 'BINANCE:BTCUSDT',
+        colorTheme: 'dark',
+        isTransparent: false,
+        locale: 'en',
+        width: '550',
+      });
+      el.appendChild(script);
+    }, 0);
 
     return () => {
-      if (widgetSlot) widgetSlot.innerHTML = '';
-      if (script.parentNode === el) el.removeChild(script);
+      cancelled = true;
+      clearTimeout(timerId);
     };
   }, []);
 

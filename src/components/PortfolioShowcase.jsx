@@ -140,7 +140,7 @@ export default function PortfolioShowcase() {
         <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Asset Labels (clean single-row on mobile, vertical stack on desktop) */}
           <div ref={leftRef} className="flex justify-center lg:col-span-4 lg:justify-start">
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2.5 sm:gap-x-5 lg:flex-col lg:items-start lg:gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2.5 sm:gap-x-5 lg:flex-col lg:items-start lg:gap-4">
               {FUTURES_ITEMS.map((item, idx) => {
                 const isActive = idx === activeIdx;
                 return (
@@ -148,7 +148,7 @@ export default function PortfolioShowcase() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveIdx(idx)}
-                    className={`flex items-center gap-2 py-1 transition-opacity duration-300 cursor-pointer sm:gap-3.5 ${isActive ? 'opacity-100' : 'opacity-40 hover:opacity-75'
+                    className={`flex shrink-0 items-center gap-2 whitespace-nowrap py-1 transition-opacity duration-300 cursor-pointer sm:gap-3.5 ${isActive ? 'opacity-100' : 'opacity-40 hover:opacity-75'
                       }`}
                   >
                     <div

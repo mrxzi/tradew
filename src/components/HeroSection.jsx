@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ArrowUpRight } from 'lucide-react';
 import AmbientBackdrop from './AmbientBackdrop';
 import { BTC_ENTRY_USD, useLiveBtcPrice } from '../hooks/useLiveBtcPrice';
+import { useAndaAraPrice } from '../hooks/useAndaAraPrice';
 import { BtcIcon } from './PortfolioShowcase';
 
 function formatLiveUsd(value) {
@@ -17,6 +18,7 @@ function formatRoi(entry, current, leverage = 1) {
 
 export default function HeroSection({ onOpenAuth }) {
   const btcPrice = useLiveBtcPrice();
+  const andaAra = useAndaAraPrice();
   const heroRef = useRef(null);
   const cardsRef = useRef([]);
   const floatRef = useRef([]);
@@ -119,10 +121,9 @@ export default function HeroSection({ onOpenAuth }) {
     {
       symbol: 'ANDA',
       sub: 'Andalan Artha Primanusa Tbk',
-      roi: 'Upcoming',
-      isPending: true,
-      pendingLabel: 'Launch',
-      pendingSub: 'Senin Ini',
+      roi: andaAra.roi,
+      entry: 'Rp189',
+      target: andaAra.price,
       offsetClass: 'lg:ml-6',
       gradientClass:
         'from-[#261D13]/95 via-[#14100B]/85 to-[#05070B]/20 border-amber-300/20',
@@ -141,7 +142,7 @@ export default function HeroSection({ onOpenAuth }) {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-dvh items-center overflow-hidden bg-[#020306] pt-22 pb-12 sm:pt-32 sm:pb-20"
+      className="relative flex min-h-dvh items-center overflow-hidden bg-[#020306] pt-24 pb-12 sm:pt-32 sm:pb-20"
     >
       {/* Volumetric Blue Backdrop scoped strictly to Home / Hero */}
       <AmbientBackdrop />
@@ -182,24 +183,14 @@ export default function HeroSection({ onOpenAuth }) {
                     <div className="mx-2.5 h-8 w-px shrink-0 bg-white/12 sm:mx-4 sm:h-10" />
 
                     <div className="relative z-10 min-w-0 pr-1 sm:pr-4">
-                      <p
-                        className={`font-mono text-sm font-extrabold tracking-tight tabular-nums sm:text-lg ${card.isPending ? 'text-amber-300' : 'text-[#00FF66]'
-                          }`}
-                      >
+                      <p className="font-mono text-sm font-extrabold tracking-tight text-[#00FF66] tabular-nums sm:text-lg">
                         {card.roi}
                       </p>
-                      {card.isPending ? (
-                        <p className="mt-0.5 whitespace-nowrap text-[10.5px] text-slate-300 sm:text-[13px]">
-                          <span className="font-bold text-white">{card.pendingLabel}</span>{' '}
-                          <span className="text-slate-400">{card.pendingSub}</span>
-                        </p>
-                      ) : (
-                        <p className="mt-0.5 whitespace-nowrap text-[10.5px] text-slate-300 tabular-nums sm:text-[13px]">
-                          <span className="font-bold text-white">Entry</span>{' '}
-                          <span className="text-slate-400">in {card.entry} &gt;</span>{' '}
-                          <span className="font-bold text-white">{card.target}</span>
-                        </p>
-                      )}
+                      <p className="mt-0.5 whitespace-nowrap text-[10.5px] text-slate-300 tabular-nums sm:text-[13px]">
+                        <span className="font-bold text-white">Entry</span>{' '}
+                        <span className="text-slate-400">in {card.entry} &gt;</span>{' '}
+                        <span className="font-bold text-white">{card.target}</span>
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -251,10 +242,14 @@ export default function HeroSection({ onOpenAuth }) {
         </div>
       </div>
 
-      {/* Seamless multi-stop bottom fade into #020306 (zero seam) */}
+      {/* Seamless smooth bottom fade into #020306 (zero horizontal crease) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-44 bg-gradient-to-t from-[#020306] via-[#020306]/75 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-64"
+        style={{
+          background:
+            'linear-gradient(to top, #020306 0%, rgba(2, 3, 6, 0.85) 28%, rgba(2, 3, 6, 0.42) 60%, rgba(2, 3, 6, 0) 100%)',
+        }}
       />
     </section>
   );
