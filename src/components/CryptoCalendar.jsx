@@ -9,6 +9,21 @@ gsap.registerPlugin(ScrollTrigger);
 // US PPI Dec 2026 release: 15 Dec 2026 20:30 WIB (21:30 WITA / 13:30 UTC)
 const PPI_RELEASE_UTC_MS = Date.UTC(2026, 11, 15, 13, 30, 0);
 
+function getWitaCalendarDay(nowMs = Date.now()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Makassar',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date(nowMs));
+
+  const map = Object.fromEntries(parts.map((p) => [p.type, Number(p.value)]));
+  if (map.year === 2026 && map.month === 12 && map.day >= 14 && map.day <= 20) {
+    return map.day;
+  }
+  return map.year === 2026 && map.month === 12 && map.day < 14 ? 14 : 15;
+}
+
 function formatCountdown(targetUtcMs, nowMs) {
   const diff = targetUtcMs - nowMs;
   if (diff <= 0) return 'Sudah Rilis';
@@ -163,6 +178,8 @@ export default function CryptoCalendar() {
   const sectionRef = useRef(null);
   const boardRef = useRef(null);
   const ppiCountdown = useLiveCountdown(PPI_RELEASE_UTC_MS);
+  const todayDay = getWitaCalendarDay();
+  const isRow1Today = todayDay >= 14 && todayDay <= 16;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -229,12 +246,20 @@ export default function CryptoCalendar() {
             </span>
           </div>
 
-          {/* Bento Calendar Grid */}
+          {/* Bento Calendar Grid (Mobile shows today's events only; lg+ shows full week) */}
           <div className="mt-4 overflow-hidden rounded-xl border border-white/[0.12] bg-[#05070B] sm:mt-6">
             {/* Row 1: 14 Mon (1 col) | 15 Tue (2 cols) | 16 Wed (1 col) */}
-            <div className="grid grid-cols-1 divide-y divide-white/[0.14] lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:divide-white/[0.1]">
+            <div
+              className={`${
+                isRow1Today ? 'grid' : 'hidden lg:grid'
+              } grid-cols-1 divide-y divide-white/[0.14] lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:divide-white/[0.1]`}
+            >
               {/* 14 Monday */}
-              <div className="flex flex-col divide-y divide-white/[0.07]">
+              <div
+                className={`${
+                  todayDay === 14 ? 'flex' : 'hidden lg:flex'
+                } flex-col divide-y divide-white/[0.07]`}
+              >
                 <div
                   className="flex flex-1 flex-col justify-between gap-3 p-3.5 sm:gap-4 sm:p-4"
                   style={{
@@ -242,7 +267,7 @@ export default function CryptoCalendar() {
                       'linear-gradient(180deg, rgba(16, 40, 74, 0.35) 0%, rgba(5, 7, 11, 0.85) 100%)',
                   }}
                 >
-                  <DayHeader day="14" label="Monday" />
+                  <DayHeader day="14" label="Monday" isToday={todayDay === 14} />
                   <div className="space-y-2 pt-1 sm:space-y-2.5 sm:pt-2">
                     <UsFlagIcon />
                     <MacroBadge title="G20 Leaders' Summit" />
@@ -267,7 +292,11 @@ export default function CryptoCalendar() {
               </div>
 
               {/* 15 Tuesday (Double-width on lg for dual PPI cards) */}
-              <div className="flex flex-col divide-y divide-white/[0.07] lg:col-span-2">
+              <div
+                className={`${
+                  todayDay === 15 ? 'flex' : 'hidden lg:flex'
+                } flex-col divide-y divide-white/[0.07] lg:col-span-2`}
+              >
                 <div
                   className="flex flex-1 flex-col justify-between gap-3 p-3.5 sm:gap-4 sm:p-4"
                   style={{
@@ -275,7 +304,7 @@ export default function CryptoCalendar() {
                       'linear-gradient(180deg, rgba(14, 38, 68, 0.38) 0%, rgba(5, 7, 11, 0.88) 100%)',
                   }}
                 >
-                  <DayHeader day="15" label="Tuesday" isToday />
+                  <DayHeader day="15" label="Tuesday" isToday={todayDay === 15} />
                   <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2 sm:pt-2">
                     <div className="space-y-2 sm:space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
@@ -322,7 +351,11 @@ export default function CryptoCalendar() {
               </div>
 
               {/* 16 Wednesday */}
-              <div className="flex flex-col divide-y divide-white/[0.07] lg:col-span-1">
+              <div
+                className={`${
+                  todayDay === 16 ? 'flex' : 'hidden lg:flex'
+                } flex-col divide-y divide-white/[0.07] lg:col-span-1`}
+              >
                 <div
                   className="flex flex-1 flex-col justify-between gap-3 p-3.5 sm:gap-4 sm:p-4"
                   style={{
@@ -330,7 +363,7 @@ export default function CryptoCalendar() {
                       'linear-gradient(180deg, rgba(16, 40, 74, 0.35) 0%, rgba(5, 7, 11, 0.85) 100%)',
                   }}
                 >
-                  <DayHeader day="16" label="Wednesday" />
+                  <DayHeader day="16" label="Wednesday" isToday={todayDay === 16} />
                   <div className="space-y-2 pt-1 sm:space-y-2.5 sm:pt-2">
                     <UsFlagIcon />
                     <MacroBadge
@@ -357,18 +390,30 @@ export default function CryptoCalendar() {
             </div>
 
             {/* Row 2: 17 Thu | 18 Fri | 19 Sat | 20 Sun */}
-            <div className="grid grid-cols-2 border-t border-white/[0.14] lg:grid-cols-4 lg:divide-x lg:divide-white/[0.1] lg:border-white/[0.1]">
+            <div
+              className={`${
+                !isRow1Today ? 'grid border-t-0 lg:border-t' : 'hidden lg:grid border-t'
+              } grid-cols-1 border-white/[0.14] lg:grid-cols-4 lg:divide-x lg:divide-white/[0.1] lg:border-white/[0.1]`}
+            >
               {/* 17 Thursday */}
-              <div className="flex min-h-[84px] flex-col justify-between border-b border-r border-white/[0.1] bg-[#0E1015]/70 p-3.5 sm:min-h-[175px] sm:p-4 lg:min-h-[200px] lg:border-b-0 lg:border-r-0">
-                <DayHeader day="17" label="Thursday" />
+              <div
+                className={`${
+                  todayDay === 17 ? 'flex' : 'hidden lg:flex'
+                } min-h-[110px] flex-col justify-between bg-[#0E1015]/70 p-3.5 sm:p-4 lg:min-h-[200px]`}
+              >
+                <DayHeader day="17" label="Thursday" isToday={todayDay === 17} />
                 <div className="flex flex-1 items-center pt-2 sm:pt-0">
                   <p className="text-xs font-medium text-slate-400">No Event</p>
                 </div>
               </div>
 
               {/* 18 Friday */}
-              <div className="flex min-h-[84px] flex-col justify-between border-b border-white/[0.1] bg-[#0E1015]/70 p-3.5 sm:min-h-[175px] sm:p-4 lg:min-h-[200px] lg:border-b-0">
-                <DayHeader day="18" label="Friday" />
+              <div
+                className={`${
+                  todayDay === 18 ? 'flex' : 'hidden lg:flex'
+                } min-h-[110px] flex-col justify-between bg-[#0E1015]/70 p-3.5 sm:p-4 lg:min-h-[200px]`}
+              >
+                <DayHeader day="18" label="Friday" isToday={todayDay === 18} />
                 <div className="flex flex-1 items-center pt-2 sm:pt-0">
                   <p className="text-xs font-medium text-slate-400">No Event</p>
                 </div>
@@ -376,13 +421,15 @@ export default function CryptoCalendar() {
 
               {/* 19 Saturday */}
               <div
-                className="col-span-2 flex min-h-[125px] flex-col justify-between border-b border-white/[0.1] p-3.5 sm:col-span-1 sm:min-h-[185px] sm:border-b-0 sm:border-r sm:border-white/[0.1] sm:p-4 lg:min-h-[200px] lg:border-r-0"
+                className={`${
+                  todayDay === 19 ? 'flex' : 'hidden lg:flex'
+                } min-h-[140px] flex-col justify-between p-3.5 sm:p-4 lg:min-h-[200px]`}
                 style={{
                   background:
                     'linear-gradient(180deg, rgba(16, 48, 30, 0.55) 0%, rgba(7, 22, 14, 0.92) 100%)',
                 }}
               >
-                <DayHeader day="19" label="Saturday" />
+                <DayHeader day="19" label="Saturday" isToday={todayDay === 19} />
                 <div className="space-y-2 pt-3 sm:space-y-2.5 sm:pt-6">
                   <PumpIcon />
                   <div className="rounded-xl border border-emerald-400/20 bg-[#1B4232]/85 px-3.5 py-2.5">
@@ -396,13 +443,15 @@ export default function CryptoCalendar() {
 
               {/* 20 Sunday */}
               <div
-                className="col-span-2 flex min-h-[125px] flex-col justify-between p-3.5 sm:col-span-1 sm:min-h-[185px] sm:p-4 lg:min-h-[200px]"
+                className={`${
+                  todayDay === 20 ? 'flex' : 'hidden lg:flex'
+                } min-h-[140px] flex-col justify-between p-3.5 sm:p-4 lg:min-h-[200px]`}
                 style={{
                   background:
                     'linear-gradient(180deg, rgba(10, 32, 46, 0.45) 0%, rgba(5, 11, 18, 0.92) 100%)',
                 }}
               >
-                <DayHeader day="20" label="Sunday" />
+                <DayHeader day="20" label="Sunday" isToday={todayDay === 20} />
                 <div className="space-y-2 pt-3 sm:space-y-2.5 sm:pt-6">
                   <SeiIcon />
                   <div className="rounded-xl border border-cyan-400/20 bg-[#0D2A3A]/85 px-3.5 py-2.5">
